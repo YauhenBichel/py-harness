@@ -54,7 +54,7 @@ jobs:
           persist-credentials: true
 
       - name: Fill README contributors
-        uses: YauhenBichel/readme-contributors@9c74615cb01747e813f60b98934c56d106751ded # reuse captions
+        uses: YauhenBichel/readme-contributors@45d4eb5450223284beba1095f47fc4167a2c38b9 # reuse captions
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           format: html

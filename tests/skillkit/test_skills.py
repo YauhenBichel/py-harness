@@ -9,6 +9,13 @@ from harness.task import everyday_example_path, looks_like_add_feature
 from harness.skillkit.catalog import get_skill, list_skills, pick_skills, render_catalog, render_skill, skill_from_action
 
 ROOT = Path(__file__).resolve().parents[2]
+EVERYDAY_SKILL_CASES = (
+    ("write a weekday script from argv", "write-script"),
+    ("fetch json from the HTTP API", "call-http"),
+    ("tally counts by key from a csv", "analyze-data"),
+    ("implement binary search", "write-algorithm"),
+    ("write a pathlib helper for the venv", "write-paths"),
+)
 
 
 class SkillsTest(unittest.TestCase):
@@ -86,11 +93,7 @@ class SkillsTest(unittest.TestCase):
 
     def test_everyday_paths_match_the_skill_files(self) -> None:
         for task, name in (
-            ("write a weekday script from argv", "write-script"),
-            ("fetch json from the HTTP API", "call-http"),
-            ("tally counts by key from a csv", "analyze-data"),
-            ("implement binary search", "write-algorithm"),
-            ("write a pathlib helper for the venv", "write-paths"),
+            *EVERYDAY_SKILL_CASES,
             ("add a CI workflow that runs the unit tests", "write-workflow"),
         ):
             skill = get_skill(name, ROOT)
@@ -101,6 +104,13 @@ class SkillsTest(unittest.TestCase):
                 if line.startswith("Path:")
             )
             self.assertEqual(everyday_example_path(task), path_line)
+
+    def test_pick_skills_for_everyday_tasks(self) -> None:
+        catalog = list_skills(ROOT)
+        for task, name in EVERYDAY_SKILL_CASES:
+            with self.subTest(task=task):
+                picked = pick_skills(task, catalog)
+                self.assertEqual([item.name for item in picked], [name, "write-tests"])
 
     def test_action_write_tests_is_a_skill(self) -> None:
         shortcut = skill_from_action("write-tests", project=ROOT)

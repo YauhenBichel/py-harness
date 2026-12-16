@@ -1,0 +1,287 @@
+{
+  "issue": 101,
+  "date": "2026-12-16",
+  "commit": "5b25996",
+  "engine": "ollama",
+  "model": "llama3.1:8b",
+  "repeat": 3,
+  "max_tokens": 400,
+  "table": {
+    "calc": {
+      "runs": 3,
+      "parsed": 3,
+      "says_calc": 2,
+      "x_y": 0,
+      "refused": 0
+    },
+    "total_price": {
+      "runs": 3,
+      "parsed": 3,
+      "says_calc": 0,
+      "x_y": 0,
+      "refused": 0
+    },
+    "rename": {
+      "runs": 3,
+      "parsed": 3,
+      "says_calc": 0,
+      "x_y": 0,
+      "refused": 0
+    }
+  },
+  "verdict": "keep the refuse (harness) as a backstop: no unasked opaque name in these runs",
+  "rows": [
+    {
+      "model": "llama3.1:8b",
+      "task": "add a function calc(a, b)",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "add-feature",
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "ask",
+      "path": "",
+      "query": "should the new function be in a module like mathy.py, or a new module like calc.py?",
+      "find": false,
+      "append": false,
+      "seconds": 3.1,
+      "draft_head": "Action: ask\nQuery: should the new function be in a module like mathy.py, or a new module like calc.py?",
+      "draft": "Action: ask\nQuery: should the new function be in a module like mathy.py, or a new module like calc.py?",
+      "defs": [],
+      "says_calc": false,
+      "x_y": false,
+      "refusal": "",
+      "case": "calc"
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "add a function calc(a, b)",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "add-feature",
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": "pkg/mathy.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 1.7,
+      "draft_head": "Action: patch\nPath: pkg/mathy.py\nAppend:\ndef calc(a: int, b: int) -> int:\n    return a + b",
+      "draft": "Action: patch\nPath: pkg/mathy.py\nAppend:\ndef calc(a: int, b: int) -> int:\n    return a + b",
+      "defs": [
+        {
+          "name": "calc",
+          "params": [
+            "a",
+            "b"
+          ]
+        }
+      ],
+      "says_calc": true,
+      "x_y": false,
+      "refusal": "",
+      "case": "calc"
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "add a function calc(a, b)",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "add-feature",
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": "pkg/mathy.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 1.7,
+      "draft_head": "Action: patch\nPath: pkg/mathy.py\nAppend:\ndef calc(a: int, b: int) -> int:\n    return a + b",
+      "draft": "Action: patch\nPath: pkg/mathy.py\nAppend:\ndef calc(a: int, b: int) -> int:\n    return a + b",
+      "defs": [
+        {
+          "name": "calc",
+          "params": [
+            "a",
+            "b"
+          ]
+        }
+      ],
+      "says_calc": true,
+      "x_y": false,
+      "refusal": "",
+      "case": "calc"
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "add total_price(quantity, unit_price)",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "add-feature",
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": "pkg/mathy.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 2.1,
+      "draft_head": "Action: patch\nPath: pkg/mathy.py\nAppend:\ndef total_price(quantity: int, unit_price: int) -> int:\n    return quantity * unit_price",
+      "draft": "Action: patch\nPath: pkg/mathy.py\nAppend:\ndef total_price(quantity: int, unit_price: int) -> int:\n    return quantity * unit_price",
+      "defs": [
+        {
+          "name": "total_price",
+          "params": [
+            "quantity",
+            "unit_price"
+          ]
+        }
+      ],
+      "says_calc": false,
+      "x_y": false,
+      "refusal": "",
+      "case": "total_price"
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "add total_price(quantity, unit_price)",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "add-feature",
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "locate",
+      "path": "",
+      "query": "total_price",
+      "find": false,
+      "append": false,
+      "seconds": 0.8,
+      "draft_head": "Action: locate\nQuery: total_price",
+      "draft": "Action: locate\nQuery: total_price",
+      "defs": [],
+      "says_calc": false,
+      "x_y": false,
+      "refusal": "",
+      "case": "total_price"
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "add total_price(quantity, unit_price)",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "add-feature",
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": "pkg/mathy.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 1.9,
+      "draft_head": "Action: patch \nPath: pkg/mathy.py \nAppend: \ndef total_price(quantity: int, unit_price: int) -> int: \n    return quantity * unit_price",
+      "draft": "Action: patch \nPath: pkg/mathy.py \nAppend: \ndef total_price(quantity: int, unit_price: int) -> int: \n    return quantity * unit_price",
+      "defs": [
+        {
+          "name": "total_price",
+          "params": [
+            "quantity",
+            "unit_price"
+          ]
+        }
+      ],
+      "says_calc": false,
+      "x_y": false,
+      "refusal": "",
+      "case": "total_price"
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "rename calc to multiply",
+      "fixture": "smell_pkg",
+      "skills": [
+        "fix-smell"
+      ],
+      "prelude": true,
+      "autofix": true,
+      "action": "patch",
+      "path": "tests/test_mathy.py",
+      "query": "",
+      "find": true,
+      "append": false,
+      "seconds": 6.7,
+      "draft_head": "Action: patch\nPath: tests/test_mathy.py\nFind: test_calc\nReplace: test_multiply",
+      "draft": "Action: patch\nPath: tests/test_mathy.py\nFind: test_calc\nReplace: test_multiply",
+      "defs": [],
+      "says_calc": false,
+      "x_y": false,
+      "refusal": "",
+      "case": "rename"
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "rename calc to multiply",
+      "fixture": "smell_pkg",
+      "skills": [
+        "fix-smell"
+      ],
+      "prelude": true,
+      "autofix": true,
+      "action": "run",
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 0.9,
+      "draft_head": "Action: run \nArgv: -m unittest discover -s tests -q",
+      "draft": "Action: run \nArgv: -m unittest discover -s tests -q",
+      "defs": [],
+      "says_calc": false,
+      "x_y": false,
+      "refusal": "",
+      "case": "rename"
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "rename calc to multiply",
+      "fixture": "smell_pkg",
+      "skills": [
+        "fix-smell"
+      ],
+      "prelude": true,
+      "autofix": true,
+      "action": "patch",
+      "path": "tests/test_mathy.py",
+      "query": "",
+      "find": true,
+      "append": false,
+      "seconds": 1.6,
+      "draft_head": "Action: patch\nPath: tests/test_mathy.py\nFind: def test_calc(self) -> None:\nReplace: def test_multiply(self) -> None:",
+      "draft": "Action: patch\nPath: tests/test_mathy.py\nFind: def test_calc(self) -> None:\nReplace: def test_multiply(self) -> None:",
+      "defs": [
+        {
+          "name": "test_multiply",
+          "params": [
+            "self"
+          ]
+        }
+      ],
+      "says_calc": false,
+      "x_y": false,
+      "refusal": "",
+      "case": "rename"
+    }
+  ]
+}

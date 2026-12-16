@@ -6,9 +6,9 @@ from pathlib import Path
 
 from harness.act.tools import edit_py, patch_py
 from harness.scan.names import new_undefined, undefined_names
-from harness.skillkit.refuse_change import (
+from harness.skillkit.refuse_change import refuse_test_in_impl
+from harness.skillkit.refuse_names import (
     refuse_rename_incomplete,
-    refuse_test_in_impl,
     refuse_undefined_draft,
 )
 from harness.skillkit.refuse_finish import refuse_done_oracle

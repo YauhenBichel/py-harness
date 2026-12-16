@@ -5,6 +5,18 @@ what changed for someone using the harness, with the issue it closes.
 
 ## Unreleased
 
+### Changed
+
+- The rules that judge a proposed change now live in four modules, one
+  per question: `skillkit/refuse_names.py` (opaque names, undefined or
+  dropped definitions, half-done renames), `skillkit/refuse_layout.py`
+  (which file the code belongs in), `skillkit/refuse_platform.py` (shell
+  fetches, operations files, platform paths) and
+  `skillkit/refuse_change.py` (test and stub rules). Rules that judge
+  whether a run may finish stay in `skillkit/refuse_finish.py`. No rule
+  or message changed. The unused alias `refuse_package_done` is gone;
+  call `refuse_write_done`. ([#98](https://github.com/YauhenBichel/py-harness/issues/98))
+
 ### Fixed
 
 - A small edit to an existing file is no longer refused for code the

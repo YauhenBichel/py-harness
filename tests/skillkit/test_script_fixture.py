@@ -2,7 +2,7 @@ import unittest
 from pathlib import Path
 
 from harness.skillkit.catalog import list_skills, pick_skills
-from harness.skillkit.refuse_change import refuse_shell_fetch
+from harness.skillkit.refuse_platform import refuse_shell_fetch
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURE = ROOT / "eval" / "fixtures" / "script_pkg"

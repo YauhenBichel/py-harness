@@ -19,20 +19,23 @@ from pathlib import Path
 from harness.paths import rel_posix
 from harness.skillkit.refuse_change import (
     refuse_add_opens_file,
-    refuse_layout,
-    refuse_opaque_module,
-    refuse_opaque_names,
-    refuse_ops_draft,
-    refuse_platform_draft,
-    refuse_dropped_definition,
-    refuse_rename_incomplete,
-    refuse_shell_fetch,
-    refuse_stdlib_shadow,
     refuse_stub_body,
     refuse_self_at_module_level,
     refuse_test_in_impl,
-    refuse_undefined_draft,
     refuse_weak_test,
+)
+from harness.skillkit.refuse_layout import refuse_layout, refuse_stdlib_shadow
+from harness.skillkit.refuse_names import (
+    refuse_opaque_module,
+    refuse_opaque_names,
+    refuse_dropped_definition,
+    refuse_rename_incomplete,
+    refuse_undefined_draft,
+)
+from harness.skillkit.refuse_platform import (
+    refuse_ops_draft,
+    refuse_platform_draft,
+    refuse_shell_fetch,
 )
 
 

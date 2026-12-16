@@ -26,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 from harness import Agent, AgentOptions  # noqa: E402
 from harness.act.tools import edit_py, patch_py  # noqa: E402
-from harness.skillkit.refuse_change import (  # noqa: E402
+from harness.skillkit.refuse_layout import (  # noqa: E402
     adds_a_definition,
     refuse_layout,
 )

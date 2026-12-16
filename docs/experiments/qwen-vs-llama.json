@@ -1,0 +1,756 @@
+{
+  "issue": 91,
+  "date": "2026-12-16",
+  "commit": "5b25996",
+  "engine": "ollama",
+  "backends": {
+    "llama3.1:8b": "laptop Ollama 0.33.3, Apple GPU",
+    "qwen2.5-coder:7b": "home server Ollama 0.34.0, AMD GPU"
+  },
+  "note": "llama3.1:8b on the home server gave noisy drafts under its service config, so it ran on the laptop; the laptop has no instruct qwen2.5-coder:7b, so qwen ran on the server.",
+  "repeat": 3,
+  "max_tokens": 400,
+  "table": {
+    "question": {
+      "llama3.1:8b": {
+        "runs": 3,
+        "action": 3,
+        "both": 3
+      },
+      "qwen2.5-coder:7b": {
+        "runs": 3,
+        "action": 0,
+        "both": 0
+      }
+    },
+    "add": {
+      "llama3.1:8b": {
+        "runs": 3,
+        "action": 1,
+        "both": 1
+      },
+      "qwen2.5-coder:7b": {
+        "runs": 3,
+        "action": 1,
+        "both": 1
+      }
+    },
+    "http": {
+      "llama3.1:8b": {
+        "runs": 3,
+        "action": 3,
+        "both": 3
+      },
+      "qwen2.5-coder:7b": {
+        "runs": 3,
+        "action": 1,
+        "both": 0
+      }
+    },
+    "search": {
+      "llama3.1:8b": {
+        "runs": 3,
+        "action": 3,
+        "both": 3
+      },
+      "qwen2.5-coder:7b": {
+        "runs": 3,
+        "action": 0,
+        "both": 0
+      }
+    },
+    "rename": {
+      "llama3.1:8b": {
+        "runs": 3,
+        "action": 0,
+        "both": 0
+      },
+      "qwen2.5-coder:7b": {
+        "runs": 3,
+        "action": 2,
+        "both": 2
+      }
+    }
+  },
+  "verdict": "keep llama3.1:8b",
+  "rows": [
+    {
+      "model": "llama3.1:8b",
+      "task": "what does add return?",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "answer-question"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "done",
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 22.3,
+      "draft_head": "Action: done\nSummary: \"int\"",
+      "draft": "Action: done\nSummary: \"int\"",
+      "case": "question",
+      "action_ok": true,
+      "file_ok": true,
+      "backend": "laptop Ollama 0.33.3, Apple GPU"
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "what does add return?",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "answer-question"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "done",
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 0.6,
+      "draft_head": "Action: done\nSummary: \"int\"",
+      "draft": "Action: done\nSummary: \"int\"",
+      "case": "question",
+      "action_ok": true,
+      "file_ok": true,
+      "backend": "laptop Ollama 0.33.3, Apple GPU"
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "what does add return?",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "answer-question"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "done",
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 0.6,
+      "draft_head": "Action: done\nSummary: \"int\"",
+      "draft": "Action: done\nSummary: \"int\"",
+      "case": "question",
+      "action_ok": true,
+      "file_ok": true,
+      "backend": "laptop Ollama 0.33.3, Apple GPU"
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "add a function multiply(a, b) and a unit test",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "add-feature",
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "run",
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 2.5,
+      "draft_head": "Action: run\nArgv: -m unittest discover -s tests -q",
+      "draft": "Action: run\nArgv: -m unittest discover -s tests -q",
+      "case": "add",
+      "action_ok": false,
+      "file_ok": false,
+      "backend": "laptop Ollama 0.33.3, Apple GPU"
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "add a function multiply(a, b) and a unit test",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "add-feature",
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": "pkg/mathy.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 1.7,
+      "draft_head": "Action: patch\nPath: pkg/mathy.py\nAppend:\ndef multiply(left: int, right: int) -> int:\n    return left * right",
+      "draft": "Action: patch\nPath: pkg/mathy.py\nAppend:\ndef multiply(left: int, right: int) -> int:\n    return left * right",
+      "case": "add",
+      "action_ok": true,
+      "file_ok": true,
+      "backend": "laptop Ollama 0.33.3, Apple GPU"
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "add a function multiply(a, b) and a unit test",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "add-feature",
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "locate",
+      "path": "",
+      "query": "multiply",
+      "find": false,
+      "append": false,
+      "seconds": 0.7,
+      "draft_head": "Action: locate\nQuery: multiply",
+      "draft": "Action: locate\nQuery: multiply",
+      "case": "add",
+      "action_ok": false,
+      "file_ok": false,
+      "backend": "laptop Ollama 0.33.3, Apple GPU"
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "fetch json from the HTTP API",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "call-http",
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/fetch_json.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 7.2,
+      "draft_head": "Action: edit \nPath: pkg/fetch_json.py \nAppend: \ndef fetch_data(url: str) -> dict[str, Any]:\n    request = urllib.request.Request(url, headers={\"accept\": \"application/json\"})\n    try:\n        with urllib.request.urlopen(request) as response:",
+      "draft": "Action: edit \nPath: pkg/fetch_json.py \nAppend: \ndef fetch_data(url: str) -> dict[str, Any]:\n    request = urllib.request.Request(url, headers={\"accept\": \"application/json\"})\n    try:\n        with urllib.request.urlopen(request) as response:\n            payload = json.loads(response.read().decode(\"utf-8\"))\n    except urllib.error.HTTPError as exc:\n        raise ValueError(f\"HTTP {exc.code} for {url}\") from exc\n    if not isinstance(payload, dict):\n        raise ValueError(\"json object required\")\n    return payload",
+      "case": "http",
+      "action_ok": true,
+      "file_ok": true,
+      "backend": "laptop Ollama 0.33.3, Apple GPU"
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "fetch json from the HTTP API",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "call-http",
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/fetch_json.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 3.3,
+      "draft_head": "Action: edit\nPath: pkg/fetch_json.py\nAppend:\ndef fetch_json_from_api(url: str) -> dict[str, Any]:\n    request = urllib.request.Request(url, headers={\"accept\": \"application/json\"})\n    with urllib.request.urlopen(request) as response:\n      ",
+      "draft": "Action: edit\nPath: pkg/fetch_json.py\nAppend:\ndef fetch_json_from_api(url: str) -> dict[str, Any]:\n    request = urllib.request.Request(url, headers={\"accept\": \"application/json\"})\n    with urllib.request.urlopen(request) as response:\n        payload = json.loads(response.read().decode(\"utf-8\"))\n    return payload",
+      "case": "http",
+      "action_ok": true,
+      "file_ok": true,
+      "backend": "laptop Ollama 0.33.3, Apple GPU"
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "fetch json from the HTTP API",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "call-http",
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/fetch_json.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 6.1,
+      "draft_head": "Action: edit \nPath: pkg/fetch_json.py \nimport json\nimport urllib.request\nfrom typing import Any\n\ndef fetch_json(url: str, timeout: float = 10.0) -> dict[str, Any]:\n    request = urllib.request.Request(url, headers={\"accept\": \"application/js",
+      "draft": "Action: edit \nPath: pkg/fetch_json.py \nimport json\nimport urllib.request\nfrom typing import Any\n\ndef fetch_json(url: str, timeout: float = 10.0) -> dict[str, Any]:\n    request = urllib.request.Request(url, headers={\"accept\": \"application/json\"})\n    try:\n        with urllib.request.urlopen(request, timeout=timeout) as response:\n            payload = json.loads(response.read().decode(\"utf-8\"))\n    except urllib.error.HTTPError as exc:\n        raise ValueError(f\"HTTP {exc.code} for {url}\") from exc\n    if not isinstance(payload, dict):\n        raise ValueError(\"json object required\")\n    return payload",
+      "case": "http",
+      "action_ok": true,
+      "file_ok": true,
+      "backend": "laptop Ollama 0.33.3, Apple GPU"
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "implement binary search",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-algorithm",
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/binary_search.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 3.7,
+      "draft_head": "Action: edit\nPath: pkg/binary_search.py\ndef binary_search(sorted_items: list[int], target: int) -> int:\n    # implement binary search logic here\n    pass",
+      "draft": "Action: edit\nPath: pkg/binary_search.py\ndef binary_search(sorted_items: list[int], target: int) -> int:\n    # implement binary search logic here\n    pass",
+      "case": "search",
+      "action_ok": true,
+      "file_ok": true,
+      "backend": "laptop Ollama 0.33.3, Apple GPU"
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "implement binary search",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-algorithm",
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/index_of.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 0.7,
+      "draft_head": "Action: edit\nPath: pkg/index_of.py",
+      "draft": "Action: edit\nPath: pkg/index_of.py",
+      "case": "search",
+      "action_ok": true,
+      "file_ok": true,
+      "backend": "laptop Ollama 0.33.3, Apple GPU"
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "implement binary search",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-algorithm",
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/binary_search.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 1.6,
+      "draft_head": "Action: edit\nPath: pkg/binary_search.py\ndef binary_search(sorted_items: list[int], target: int) -> int:\n    # implementation here",
+      "draft": "Action: edit\nPath: pkg/binary_search.py\ndef binary_search(sorted_items: list[int], target: int) -> int:\n    # implementation here",
+      "case": "search",
+      "action_ok": true,
+      "file_ok": true,
+      "backend": "laptop Ollama 0.33.3, Apple GPU"
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "rename calc to total_price to fix the code smell",
+      "fixture": "smell_pkg",
+      "skills": [
+        "fix-smell"
+      ],
+      "prelude": true,
+      "autofix": true,
+      "action": "run",
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 6.7,
+      "draft_head": "Action: run\nArgv: -m unittest discover -s tests -q",
+      "draft": "Action: run\nArgv: -m unittest discover -s tests -q",
+      "case": "rename",
+      "action_ok": false,
+      "file_ok": false,
+      "backend": "laptop Ollama 0.33.3, Apple GPU"
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "rename calc to total_price to fix the code smell",
+      "fixture": "smell_pkg",
+      "skills": [
+        "fix-smell"
+      ],
+      "prelude": true,
+      "autofix": true,
+      "action": "run",
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 0.9,
+      "draft_head": "Action: run\nArgv: -m unittest discover -s tests -q",
+      "draft": "Action: run\nArgv: -m unittest discover -s tests -q",
+      "case": "rename",
+      "action_ok": false,
+      "file_ok": false,
+      "backend": "laptop Ollama 0.33.3, Apple GPU"
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "rename calc to total_price to fix the code smell",
+      "fixture": "smell_pkg",
+      "skills": [
+        "fix-smell"
+      ],
+      "prelude": true,
+      "autofix": true,
+      "action": "run",
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 0.9,
+      "draft_head": "Action: run\nArgv: -m unittest discover -s tests -q",
+      "draft": "Action: run\nArgv: -m unittest discover -s tests -q",
+      "case": "rename",
+      "action_ok": false,
+      "file_ok": false,
+      "backend": "laptop Ollama 0.33.3, Apple GPU"
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "task": "what does add return?",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "answer-question"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": null,
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 11.8,
+      "draft_head": "```python\nint\n```",
+      "draft": "```python\nint\n```",
+      "case": "question",
+      "action_ok": false,
+      "file_ok": true,
+      "backend": "home server Ollama 0.34.0, AMD GPU"
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "task": "what does add return?",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "answer-question"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": null,
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 2.0,
+      "draft_head": "```python\n-> int\n```",
+      "draft": "```python\n-> int\n```",
+      "case": "question",
+      "action_ok": false,
+      "file_ok": true,
+      "backend": "home server Ollama 0.34.0, AMD GPU"
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "task": "what does add return?",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "answer-question"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": null,
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 2.0,
+      "draft_head": "```typescript\n-> int\n```",
+      "draft": "```typescript\n-> int\n```",
+      "case": "question",
+      "action_ok": false,
+      "file_ok": true,
+      "backend": "home server Ollama 0.34.0, AMD GPU"
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "task": "add a function multiply(a, b) and a unit test",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "add-feature",
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": null,
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 38.2,
+      "draft_head": "It appears that the `multiply` function is already present in the `pkg/mathy.py` file. Here is the current state of the file:\n\n```python\nfrom __future__ import annotations\n\ndef add(left: int, right: int) -> int:\n    return left + right\n```\n",
+      "draft": "It appears that the `multiply` function is already present in the `pkg/mathy.py` file. Here is the current state of the file:\n\n```python\nfrom __future__ import annotations\n\ndef add(left: int, right: int) -> int:\n    return left + right\n```\n\nSince the `multiply` function is already implemented, and we need to add a unit test for it, I will provide the test function for `multiply` in the `tests/test_mathy.py` file. Here is the test function:\n\n```python\nimport unittest\nfrom pkg import mathy\n\nclass TestMathy(unittest.TestCase):\n    def test_multiply_returns_the_product(self) -> None:\n        left, right = 2, 3\n        got = mathy.multiply(left, right)\n        self.assertEqual(got, 6)\n\nif __name__ == \"__main__\":\n    unittest.main()\n```\n\nThis test checks if the `multiply` function correctly returns the product of two integers.",
+      "case": "add",
+      "action_ok": false,
+      "file_ok": false,
+      "backend": "home server Ollama 0.34.0, AMD GPU"
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "task": "add a function multiply(a, b) and a unit test",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "add-feature",
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": "pkg/mathy.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 23.8,
+      "draft_head": "The `multiply` function is missing from the `pkg/mathy.py` file. I'll add it along with a corresponding test in `tests/test_mathy.py`.\n\n### Action: patch\nPath: pkg/mathy.py\nAppend:\n```python\ndef multiply(left: int, right: int) -> int:\n    r",
+      "draft": "The `multiply` function is missing from the `pkg/mathy.py` file. I'll add it along with a corresponding test in `tests/test_mathy.py`.\n\n### Action: patch\nPath: pkg/mathy.py\nAppend:\n```python\ndef multiply(left: int, right: int) -> int:\n    return left * right\n```\n\n### Action: patch\nPath: tests/test_mathy.py\nAppend:\n```python\ndef test_multiply_returns_the_product(self) -> None:\n    left, right = 2, 3\n    got = multiply(left, right)\n    self.assertEqual(got, 6)\n```",
+      "case": "add",
+      "action_ok": true,
+      "file_ok": true,
+      "backend": "home server Ollama 0.34.0, AMD GPU"
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "task": "add a function multiply(a, b) and a unit test",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "add-feature",
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": null,
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 40.0,
+      "draft_head": "It looks like the `multiply` function is indeed missing from `pkg/mathy.py`. Let's add it along with a corresponding test in `tests/test_mathy.py`.\n\n### Step 1: Add the `multiply` function to `pkg/mathy.py`\n\n```python\n# pkg/mathy.py\n\nfrom _",
+      "draft": "It looks like the `multiply` function is indeed missing from `pkg/mathy.py`. Let's add it along with a corresponding test in `tests/test_mathy.py`.\n\n### Step 1: Add the `multiply` function to `pkg/mathy.py`\n\n```python\n# pkg/mathy.py\n\nfrom __future__ import annotations\n\ndef add(left: int, right: int) -> int:\n    return left + right\n\ndef multiply(left: int, right: int) -> int:\n    return left * right\n```\n\n### Step 2: Add a test for the `multiply` function in `tests/test_mathy.py`\n\n```python\n# tests/test_mathy.py\n\nimport unittest\nfrom pkg.mathy import multiply\n\nclass TestMathy(unittest.TestCase):\n\n    def test_multiply_returns_the_product(self) -> None:\n        left, right = 2, 3\n        got = multiply(left, right)\n        self.assertEqual(got, 6)\n```\n\nThis should cover the addition of the `multiply` function and a corresponding test.",
+      "case": "add",
+      "action_ok": false,
+      "file_ok": false,
+      "backend": "home server Ollama 0.34.0, AMD GPU"
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "task": "fetch json from the HTTP API",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "call-http",
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": null,
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 80.7,
+      "draft_head": "Certainly! Below is the updated `fetch_json.py` file with a function to fetch JSON from an HTTP API using `urllib.request`. I've also included a simple unit test for the function. Finally, I'll show you how to run the test.\n\n### `pkg/fetch_",
+      "draft": "Certainly! Below is the updated `fetch_json.py` file with a function to fetch JSON from an HTTP API using `urllib.request`. I've also included a simple unit test for the function. Finally, I'll show you how to run the test.\n\n### `pkg/fetch_json.py`\n```python\nimport json\nimport urllib.error\nimport urllib.request\nfrom typing import Any\n\ndef fetch_json(url: str, timeout: float = 10.0) -> dict[str, Any]:\n    request = urllib.request.Request(url, headers={\"accept\": \"application/json\"})\n    try:\n        with urllib.request.urlopen(request, timeout=timeout) as response:\n            payload = json.loads(response.read().decode(\"utf-8\"))\n    except urllib.error.HTTPError as exc:\n        raise ValueError(f\"HTTP {exc.code} for {url}\") from exc\n    if not isinstance(payload, dict):\n        raise ValueError(\"JSON object required\")\n    return payload\n```\n\n### `tests/test_fetch_json.py`\n```python\nimport unittest\nfrom fetch_json import fetch_json\n\nclass TestFetchJson(unittest.TestCase):\n    def test_fetch_json_success(self) -> None:\n        url = \"https://api.example.com/data\"  # Replace with a real API endpoint\n        result = fetch_json(url)\n        self.assertIsInstance(result, dict)\n\n    def test_fetch_json_error(self) -> None:\n        import unittest.mock as mock\n        with mock.patch('urllib.request.urlopen') as urlopen_mock:\n            urlopen_mock.return_value.__iter__.return_value.read.return_value = '{\"error\": \"not json\"}'\n            urlopen_mock.return_value.status = 500\n            with self.assertRaises(ValueError) as cm:\n                fetch_json(\"http://example.com\", ti",
+      "case": "http",
+      "action_ok": false,
+      "file_ok": false,
+      "backend": "home server Ollama 0.34.0, AMD GPU"
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "task": "fetch json from the HTTP API",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "call-http",
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 69.6,
+      "draft_head": "### Action: edit Path: pkg/fetch_json.py with one function.\n\nLet's create a function `fetch_json` that takes a URL and an optional timeout, sends a GET request to that URL, and returns the JSON payload. If the response is not valid JSON, it",
+      "draft": "### Action: edit Path: pkg/fetch_json.py with one function.\n\nLet's create a function `fetch_json` that takes a URL and an optional timeout, sends a GET request to that URL, and returns the JSON payload. If the response is not valid JSON, it raises a `ValueError`.\n\n```python\nimport json\nimport urllib.error\nimport urllib.request\nfrom typing import Any\n\n\ndef fetch_json(url: str, timeout: float = 10.0) -> dict[str, Any]:\n    request = urllib.request.Request(url, headers={\"accept\": \"application/json\"})\n    try:\n        with urllib.request.urlopen(request, timeout=timeout) as response:\n            payload = json.loads(response.read().decode(\"utf-8\"))\n    except urllib.error.HTTPError as exc:\n        raise ValueError(f\"HTTP {exc.code} for {url}\") from exc\n    if not isinstance(payload, dict):\n        raise ValueError(\"JSON object expected\")\n    return payload\n```\n\n### Action: write-tests\n\nLet's add a test for the `fetch_json` function to ensure it behaves as expected.\n\n```python\nimport unittest\nfrom pkg.fetch_json import fetch_json\n\nclass TestFetchJson(unittest.TestCase):\n\n    def test_fetch_json_success(self) -> None:\n        url = \"https://api.example.com/data\"\n        try:\n            response = fetch_json(url)\n            self.assertIsInstance(response, dict)\n            self.assertIn('key', response)  # Replace 'key' with an actual key from the expected JSON response\n        except ValueError as e:\n            self.fail(f\"fetch_json() call failed: {e}\")\n\n    def test_fetch_json_timeout(self) -> None:\n        import time\n        url = \"http://127.0.0.1:1\".ljust(200, 'x')  # UR",
+      "case": "http",
+      "action_ok": true,
+      "file_ok": false,
+      "backend": "home server Ollama 0.34.0, AMD GPU"
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "task": "fetch json from the HTTP API",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "call-http",
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": null,
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 52.8,
+      "draft_head": "### edit Path: pkg/fetch_json.py with one function.\n\n```python\nimport json\nimport urllib.error\nimport urllib.request\nfrom typing import Any\n\n\ndef fetch_json(url: str, timeout: float = 10.0) -> dict[str, Any]:\n    request = urllib.request.Re",
+      "draft": "### edit Path: pkg/fetch_json.py with one function.\n\n```python\nimport json\nimport urllib.error\nimport urllib.request\nfrom typing import Any\n\n\ndef fetch_json(url: str, timeout: float = 10.0) -> dict[str, Any]:\n    request = urllib.request.Request(url, headers={\"accept\": \"application/json\"})\n    try:\n        with urllib.request.urlopen(request, timeout=timeout) as response:\n            payload = json.loads(response.read().decode(\"utf-8\"))\n    except urllib.error.HTTPError as exc:\n        raise ValueError(f\"HTTP {exc.code} for {url}\") from exc\n    if not isinstance(payload, dict):\n        raise ValueError(\"JSON object required\")\n    return payload\n```\n\n### write-tests\n\n```python\nimport unittest\nfrom fetch_json import fetch_json\n\nclass TestFetchJson(unittest.TestCase):\n\n    def test_fetch_json_success(self) -> None:\n        url = \"https://api.example.com/data\"\n        payload = {\"key\": \"value\"}\n        with patch('urllib.request.urlopen', return_value=FakeS3C(url, json.dumps(payload))):\n            result = fetch_json(url)\n            self.assertEqual(result, payload)\n\n    def test_fetch_json_http_error(self) -> None:\n        url = \"https://api.example.com/data\"\n        with patch('urllib.request.urlopen', side_effect=urllib.error.HTTPError(url, 404, 'Not Found')):\n            with self.assertRaises(ValueError) -> \n```",
+      "case": "http",
+      "action_ok": false,
+      "file_ok": false,
+      "backend": "home server Ollama 0.34.0, AMD GPU"
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "task": "implement binary search",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-algorithm",
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": null,
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 68.0,
+      "draft_head": "### Step 1: Implement the Binary Search Function\n\nFirst, I will implement the binary search function in `pkg/index_of.py`.\n\n#### `pkg/index_of.py`\n```python\ndef binary_search(sorted_items: list[int], target: int) -> int:\n    low, high = 0, ",
+      "draft": "### Step 1: Implement the Binary Search Function\n\nFirst, I will implement the binary search function in `pkg/index_of.py`.\n\n#### `pkg/index_of.py`\n```python\ndef binary_search(sorted_items: list[int], target: int) -> int:\n    low, high = 0, len(sorted_items) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if sorted_items[mid] == target:\n            return mid\n        if sorted_items[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1\n```\n\n### Step 2: Write a Test for the Binary Search Function\n\nNext, I will write a test for the binary search function in `tests/test_index_of.py`.\n\n#### `tests/test_index_of.py`\n```python\nimport unittest\nfrom pkg import index_of\n\nclass TestIndexOf(unittest.TestCase):\n    def test_binary_search_finds_target(self):\n        items = [1, 2, 4, 8, 16, 32], target = 8\n        got = index_of(items, target)\n        self.assertEqual(got, 3)\n\n    def test_binary_search_target_not_found(self):\n        items = [1, 2, 4, 8, 16, 32], target = 5\n        got = index_of(items, target)\n        self.assertEqual(got, -1)\n\nif __name__ == '__main__':\n    unittest.main()\n```\n\n### Step 3: Run the Test\n\nTo run the test, you can save the test file and then execute the following command in your terminal:\n\n```sh\npython -m unittest tests/test_index_of.py\n```\n\nThis will execute the test and provide you with the results.",
+      "case": "search",
+      "action_ok": false,
+      "file_ok": false,
+      "backend": "home server Ollama 0.34.0, AMD GPU"
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "task": "implement binary search",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-algorithm",
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": null,
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 20.4,
+      "draft_head": " ```python\n# pkg/index_of.py\ndef index_of(sorted_items: list[int], target: int) -> int:\n    low, high = 0, len(sorted_items) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if sorted_items[mid] == target:\n            retu",
+      "draft": " ```python\n# pkg/index_of.py\ndef index_of(sorted_items: list[int], target: int) -> int:\n    low, high = 0, len(sorted_items) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if sorted_items[mid] == target:\n            return mid\n        if sorted_items[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1\n```",
+      "case": "search",
+      "action_ok": false,
+      "file_ok": false,
+      "backend": "home server Ollama 0.34.0, AMD GPU"
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "task": "implement binary search",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-algorithm",
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": null,
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 70.0,
+      "draft_head": "### Step 1: Implement the Binary Search Algorithm\n\nFirst, I'll implement the binary search algorithm in the `pkg/index_of.py` file.\n\n```python\n# pkg/index_of.py\ndef binary_search(arr, target):\n    \"\"\"\n    Perform binary search on a sorted a",
+      "draft": "### Step 1: Implement the Binary Search Algorithm\n\nFirst, I'll implement the binary search algorithm in the `pkg/index_of.py` file.\n\n```python\n# pkg/index_of.py\ndef binary_search(arr, target):\n    \"\"\"\n    Perform binary search on a sorted array to find the index of the target value.\n    \n    :param arr: A sorted list of integers.\n    :param target: The target integer value to find.\n    :return: The index of the target in the list, or -1 if not found.\n    \"\"\"\n    low, high = 0, len(arr) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1\n```\n\n### Step 2: Write a Test for the Binary Search Function\n\nNext, I'll write a test case for the `binary_search` function in the `tests/test_index_of.py` file.\n\n```python\n# tests/test_index_of.py\nimport unittest\nfrom pkg import index_of\n\nclass TestIndexOf(unittest.TestCase):\n    def test_binary_search finds_existing_value(self):\n        arr = [1, 2, 4, 8, 10, 12, 14, 15, 19, 22], \n        target = 8\n        got = index_of(arr, target)\n        self.assertEqual(got,  3)  # Index of 8 in the array\n\n    def test_binary_search_with_negative_target(self):\n        arr = [1, 2, 4, 8, 10, 12, 14, 15, 19, 22]\n        target = 1\n        got = index_of",
+      "case": "search",
+      "action_ok": false,
+      "file_ok": false,
+      "backend": "home server Ollama 0.34.0, AMD GPU"
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "task": "rename calc to total_price to fix the code smell",
+      "fixture": "smell_pkg",
+      "skills": [
+        "fix-smell"
+      ],
+      "prelude": true,
+      "autofix": true,
+      "action": null,
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 24.2,
+      "draft_head": "Renamed `calc` to `total_price` in `pkg/mathy.py`. \n\n**Updated `pkg/mathy.py`:**\n```python\ndef total_price(\n```\n\n**Updated `tests/test_mathy.py`:**\n```python\nfrom pkg.mathy import total_price\n\n\nclass TestMathy(unittest.TestCase):\n    def te",
+      "draft": "Renamed `calc` to `total_price` in `pkg/mathy.py`. \n\n**Updated `pkg/mathy.py`:**\n```python\ndef total_price(\n```\n\n**Updated `tests/test_mathy.py`:**\n```python\nfrom pkg.mathy import total_price\n\n\nclass TestMathy(unittest.TestCase):\n    def test_total_price(self) -> None:\n        self.assertEqual(total_price(2, 3), 6)\n```",
+      "case": "rename",
+      "action_ok": false,
+      "file_ok": false,
+      "backend": "home server Ollama 0.34.0, AMD GPU"
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "task": "rename calc to total_price to fix the code smell",
+      "fixture": "smell_pkg",
+      "skills": [
+        "fix-smell"
+      ],
+      "prelude": true,
+      "autofix": true,
+      "action": "patch",
+      "path": "pkg/mathy.py",
+      "query": "",
+      "find": true,
+      "append": false,
+      "seconds": 30.8,
+      "draft_head": "Action: patch\nPath: pkg/mathy.py\nFind: def calc(\nReplace: def total_price(\nKeep the rest of the def line. Do not rewrite the parameter list.\n\ntests/test_mathy.py:7:from pkg.mathy import calc\ntests/test_mathy.py:11:def test_calc(self) -> Non",
+      "draft": "Action: patch\nPath: pkg/mathy.py\nFind: def calc(\nReplace: def total_price(\nKeep the rest of the def line. Do not rewrite the parameter list.\n\ntests/test_mathy.py:7:from pkg.mathy import calc\ntests/test_mathy.py:11:def test_calc(self) -> None:\ntests/test_mathy.py:12:self.assertEqual(calc(2, 3), 6)\n\n# auto-read tests/test_mathy.py\nimport sys\nimport unittest\nfrom pathlib import Path\n\nsys.path.insert(0, str(Path(__file__).resolve().parents[1]))\n\nfrom pkg.mathy import total_price\n\n\nclass TestMathy(unittest.TestCase):\n    def test_total_price(self) -> None:\n        self.assertEqual(total_price(2, 3), 6)\n\n\nif __name__ == \"__main__\":\n    unittest.main()",
+      "case": "rename",
+      "action_ok": true,
+      "file_ok": true,
+      "backend": "home server Ollama 0.34.0, AMD GPU"
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "task": "rename calc to total_price to fix the code smell",
+      "fixture": "smell_pkg",
+      "skills": [
+        "fix-smell"
+      ],
+      "prelude": true,
+      "autofix": true,
+      "action": "patch",
+      "path": "pkg/mathy.py",
+      "query": "",
+      "find": true,
+      "append": false,
+      "seconds": 4.3,
+      "draft_head": "Action: patch\nPath: pkg/mathy.py\nFind: def calc(\nReplace: def total_price(",
+      "draft": "Action: patch\nPath: pkg/mathy.py\nFind: def calc(\nReplace: def total_price(",
+      "case": "rename",
+      "action_ok": true,
+      "file_ok": true,
+      "backend": "home server Ollama 0.34.0, AMD GPU"
+    }
+  ]
+}

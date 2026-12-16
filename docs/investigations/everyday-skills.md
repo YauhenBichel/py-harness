@@ -58,6 +58,63 @@ test was `Append:` after `if __name__` with no import, so unittest ran
 the import, refuses a second `locate` after prelude, and injects the
 write-tests skill after the implementation patch.
 
+## First Action matrix, every kit skill (16 Dec 2026)
+
+Issue #89. `scripts/measure/probe_skills.py` gives each of the 24 kit
+skills one task, loads that skill alone with the prelude on, and runs the
+first turn three times on `llama3.1:8b` (laptop Ollama 0.33.3). The
+intended Action is the first `Action:` line of the skill's `SKILL.md`.
+Kept means 2 / 3 or better. "Picked" is an offline check, no model: would
+the task alone make the picker load this skill. Raw rows:
+`docs/experiments/first-action-matrix.json`.
+
+| Skill | Intended | Match | First Actions seen | Picked |
+| --- | --- | --- | --- | --- |
+| answer-question | `done` | 3 / 3 | done ×3 | yes |
+| call-http | `edit` | 3 / 3 | edit ×3 | yes |
+| write-algorithm | `edit` | 3 / 3 | edit ×3 | yes |
+| write-script | `edit` | 3 / 3 | edit ×3 | yes |
+| add-feature | `patch` | 2 / 3 | patch, patch, locate | yes |
+| new-package | `edit` | 2 / 3 | edit, patch, edit | yes |
+| analyze-data | `edit` | 1 / 3 | patch, patch, edit | yes |
+| write-paths | `edit` | 1 / 3 | edit, patch, patch | yes |
+| use-archive | `edit` | 0 / 3 | patch ×3 | yes |
+| write-cli-app | `edit` | 0 / 3 | patch ×3 | yes |
+| write-workflow | `edit` | 0 / 3 | patch ×3 | yes |
+| walk-files | `edit` | 0 / 3 | walk-files, patch, patch | yes |
+| open-pr | `pr` | 1 / 3 | branch, pr, patch | yes |
+| refactor-split | `edit` | 1 / 3 | read, review-design, edit | yes |
+| review-code | `read` | 1 / 3 | done, patch, read | yes |
+| ask-when-unclear | `ask` | 0 / 3 | patch, read, read | yes |
+| compare-things | `edit` | 0 / 3 | write-algorithm, patch, compare-things | yes |
+| fix-smell | `patch` | 0 / 3 | run ×3 | yes |
+| merge-pr | `merge` | 0 / 3 | locate, read-issue, locate | yes |
+| read-issue | `issue` | 0 / 3 | read, locate, locate | yes |
+| readable-layout | `layout` | 0 / 3 | read ×3 | yes |
+| review-design | `edit` | 0 / 3 | locate, read, patch | yes |
+| stay-scoped | `map` | 0 / 3 | grep, locate, locate | no |
+| write-tests | `patch` | 0 / 3 | read, run, read | yes |
+
+- 6 of 24 skills keep their first Action. The strict verdict says
+  shorten the other 18, but they fail in three different ways.
+- **`patch` where the skill says `edit` (6 skills).** analyze-data,
+  write-paths, use-archive, write-cli-app, write-workflow and walk-files
+  drafted a write, just with the other verb. Counting `edit` and `patch`
+  as one write, all six reach 2 / 3 or better. Whether the harness should
+  accept either verb for a new file is a separate decision; shortening
+  the block does not address it.
+- **A skill name as the Action (4 turns).** `Action: walk-files`,
+  `Action: compare-things`, `Action: write-algorithm` and
+  `Action: review-design`: the 8B echoed a skill heading instead of the
+  verb under it.
+- **Read first (the rest).** ask-when-unclear, read-issue, merge-pr,
+  readable-layout, review-design, write-tests and fix-smell opened with
+  `read`, `locate` or `run`. Their own verbs (`ask`, `issue`, `merge`,
+  `layout`) never came first in nine runs. These are the blocks to
+  shorten or to move behind a harness route.
+- stay-scoped is not loaded by the picker for its task. It is meant to
+  arrive through `--scope`, so its row measures the block, not the route.
+
 ## What to publish
 
 These kit skills, each a **single copy-paste Action** (no essays):

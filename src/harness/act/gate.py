@@ -222,6 +222,23 @@ class ProposedChange:
     fragment: str = ""
 
 
+def added_lines(change: ProposedChange) -> str:
+    """The lines of the draft that the file did not already have.
+
+    What a file already did is not this change's to fix. Judged on the
+    whole draft, one `def helper(x)` or one `open(path)` anywhere in a
+    file refused every later edit to it, including adding one field to a
+    dict (#159). The rules that read this are line by line, so the new
+    lines are all they need.
+    """
+    if not change.original:
+        return change.draft
+    before = set(change.original.splitlines())
+    return "\n".join(
+        line for line in change.draft.splitlines() if line not in before
+    )
+
+
 # Every rule a proposed change is put through, in the order they run.
 # This was thirty lines of `blocked = rule(...); if blocked: return
 # blocked`, eleven times over, which hid both the order and the fact that
@@ -230,11 +247,11 @@ class ProposedChange:
 CHANGE_RULES: tuple[tuple[str, Callable[[ProposedChange], str]], ...] = (
     ("stdlib shadow", lambda c: refuse_stdlib_shadow(c.rel, c.original)),
     ("layout", lambda c: refuse_layout(c.rel, c.original, c.draft)),
-    ("opens a file", lambda c: refuse_add_opens_file(c.task, c.rel, c.draft)),
-    ("shell fetch", lambda c: refuse_shell_fetch(c.rel, c.draft)),
-    ("platform draft", lambda c: refuse_platform_draft(c.rel, c.draft)),
-    ("operations draft", lambda c: refuse_ops_draft(c.rel, c.draft)),
-    ("test in implementation", lambda c: refuse_test_in_impl(c.rel, c.draft)),
+    ("opens a file", lambda c: refuse_add_opens_file(c.task, c.rel, added_lines(c))),
+    ("shell fetch", lambda c: refuse_shell_fetch(c.rel, added_lines(c))),
+    ("platform draft", lambda c: refuse_platform_draft(c.rel, added_lines(c))),
+    ("operations draft", lambda c: refuse_ops_draft(c.rel, added_lines(c))),
+    ("test in implementation", lambda c: refuse_test_in_impl(c.rel, added_lines(c))),
     (
         "self outside a class",
         lambda c: refuse_self_at_module_level(c.rel, c.fragment or c.draft),
@@ -253,7 +270,7 @@ CHANGE_RULES: tuple[tuple[str, Callable[[ProposedChange], str]], ...] = (
         lambda c: refuse_rename_incomplete(c.task, c.rel, c.draft),
     ),
     ("weak test", lambda c: refuse_weak_test(c.rel, c.fragment or c.draft)),
-    ("opaque names", lambda c: refuse_opaque_names(c.draft, c.task)),
+    ("opaque names", lambda c: refuse_opaque_names(added_lines(c), c.task)),
     ("opaque module", lambda c: refuse_opaque_module(c.rel, c.original)),
 )
 

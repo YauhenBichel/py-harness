@@ -658,9 +658,30 @@ def refuse_stdlib_shadow(rel: str, original: str) -> str:
     )
 
 
+_TOP_LEVEL_DEFINITION = re.compile(
+    r"^(?:async\s+)?(?:def|class)\s+(\w+)", re.MULTILINE
+)
+
+
+def adds_a_definition(original: str, draft: str) -> bool:
+    """Whether the draft defines a top-level function or class the file lacks.
+
+    The layout rules are about where new code goes. Judged on any `def`
+    in the draft, they refused every change to a file that already held
+    code: a run asked to add one field to a dict in a 330-line
+    `scripts/bench.py` was refused for "library code" it never wrote
+    (#159). A draft may be the whole file or only the new definitions,
+    so this compares names, not counts.
+    """
+    before = set(_TOP_LEVEL_DEFINITION.findall(original))
+    return any(
+        name not in before for name in _TOP_LEVEL_DEFINITION.findall(draft)
+    )
+
+
 def refuse_layout(rel: str, original: str, draft: str) -> str:
     posix = rel.replace("\\", "/").lstrip("./")
-    has_impl = bool(re.search(r"^(async\s+)?(def |class )", draft, re.MULTILINE))
+    has_impl = adds_a_definition(original, draft)
     if posix.endswith("__init__.py") and has_impl:
         return (
             "SoC: __init__.py is exports only. "

@@ -7,14 +7,21 @@ what changed for someone using the harness, with the issue it closes.
 
 ### Added
 
+- `scripts/measure/probe_names.py` measures whether the 8B's first turn
+  still adds `def calc` or `(x, y)` and whether `refuse_opaque_names`
+  catches it, judging only the added lines as the gate does. Nine runs on
+  `llama3.1:8b`: `calc` only when the task asked for it, no unasked opaque
+  name. Rows in `docs/experiments/def-calc.json`; notes in
+  [Small models, classic development](docs/investigations/small-llm-harness.md).
+  `skill_probe` gains a per-call timeout, explicit skills and temporary
+  skill overrides. ([#101](https://github.com/YauhenBichel/py-harness/issues/101))
 - `scripts/measure/probe_skills.py` builds the first Action matrix for
   every kit skill: one task each, the skill loaded alone, three runs, and
   an offline check that the picker would load it. On `llama3.1:8b` 6 of 24
   skills keep their intended first Action; six more draft `patch` where
   the skill says `edit`. Rows in `docs/experiments/first-action-matrix.json`;
   notes in [Everyday skills](docs/investigations/everyday-skills.md).
-  `skill_probe` gains a per-call timeout, explicit skills and temporary
-  skill overrides. ([#89](https://github.com/YauhenBichel/py-harness/issues/89))
+  ([#89](https://github.com/YauhenBichel/py-harness/issues/89))
 
 ### Changed
 

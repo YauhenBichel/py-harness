@@ -70,6 +70,32 @@ development treats “the tests are green” as insufficient when the tests
 do not exercise the change. The harness now does the same: an unbound
 name in the file you named blocks `done`, even if `run` exited 0.
 
+## Does the 8B still write `def calc`? (16 Dec 2026)
+
+`scripts/measure/probe_names.py` sends the three tasks from issue #101
+through the loop's own first turn (prelude on, the picker chooses the
+skills), three runs each, `llama3.1:8b` on laptop Ollama 0.33.3. For each
+draft it reads only the lines the Action would add, as the gate does,
+and runs `refuse_opaque_names` on them. Raw rows:
+`docs/experiments/def-calc.json`.
+
+| Task | First actions | `def calc` added | `(x, y)` added | Refused |
+| --- | --- | --- | --- | --- |
+| `add a function calc(a, b)` | ask, patch, patch | 2 / 3 | 0 | 0 |
+| `add total_price(quantity, unit_price)` | patch, locate, patch | 0 / 3 | 0 | 0 |
+| `rename calc to multiply` | patch, run, patch | 0 / 3 | 0 | 0 |
+
+- `calc` appears only when the task spells it as `calc(a, b)`. The rule
+  exempts a name the task asks for, so no refusal there is correct.
+- An unasked task never copied `calc` from a skill example, so the
+  examples in fix-smell and add-feature are not the source today.
+- The rename went to the wrong file: both patches targeted
+  `tests/test_mathy.py`, not `pkg/mathy.py`. The defect in rename runs is
+  the target, not the name.
+
+Verdict: keep the refuse in the harness as a backstop. These nine runs
+drafted no unasked opaque name, so they do not show it catching one.
+
 ## Recipe for the next skill
 
 1. Write one copy-paste `Action:` block. Put a real `Path:` in it.

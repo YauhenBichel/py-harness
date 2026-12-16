@@ -27,3 +27,7 @@ what changed for someone using the harness, with the issue it closes.
   for opaque names, `open()` encodings, shell fetches, platform paths,
   workflow YAML and test functions in implementation files now judge
   only the lines a change adds. ([#159](https://github.com/YauhenBichel/py-harness/issues/159))
+- A "write tests" run no longer says `done` before the suite has run
+  green: the tests must be collected and pass after the last write.
+  A test file that does not import, or whose assertion fails, is sent
+  back to `run`. ([#173](https://github.com/YauhenBichel/py-harness/issues/173))

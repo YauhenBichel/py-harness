@@ -50,6 +50,7 @@ from harness.skillkit.refuse_finish import (
     refuse_app_done,
     refuse_done_oracle,
     refuse_unwired_addition,
+    refuse_untested_tests,
     refuse_write_done,
     tests_call,
 )
@@ -105,7 +106,7 @@ class LoopState:
         prelude_ran: whether the harness searched before the model started.
         allow_writes: whether file changes are permitted in this run.
         last_path: file the most recent action applied to.
-        ran_tests: whether the test suite has passed during this run.
+        ran_tests: whether the test suite has passed since the last write.
         design_report: last deterministic structure scan, if any.
         autofixed: the harness already applied a rename or unique typo.
         scope: optional subdirectory the run is limited to.
@@ -649,6 +650,10 @@ def refuse_done(state: LoopState, turn) -> str:
         blocked = refuse_done_without_change(state, turn)
     if not blocked:
         blocked = refuse_done_oracle(state.task, state.project, state.last_path)
+    if not blocked:
+        blocked = refuse_untested_tests(
+            state.task, state.ran_tests, wrote=state.wrote_something
+        )
     if not blocked:
         blocked = refuse_app_done(state.task, state.project)
     return blocked

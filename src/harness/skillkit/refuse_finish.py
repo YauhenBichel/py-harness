@@ -243,6 +243,29 @@ def refuse_write_done(task: str, ran_tests: bool, *, wrote: bool = True) -> str:
     return "not done. Action: run Argv: -m unittest discover -s tests -q"
 
 
+def refuse_untested_tests(task: str, ran_tests: bool, *, wrote: bool = True) -> str:
+    """A write-tests task is finished when its tests have run green.
+
+    The oracle reads the files: is there a `TestCase` method that calls
+    the symbol. That is necessary and not enough. A class that is never
+    imported because the file has a typo, a missing `import unittest`,
+    or an assertion that fails all pass the reading and still prove
+    nothing. Only a suite run that collected and passed at least one
+    test after the last write does. Issue #173: the run reported done
+    over test files that `unittest discover` ran zero tests from.
+
+    Runs after `refuse_done_oracle`, so a file with no real test still
+    gets the specific "no test calls X" message first.
+    """
+    if ran_tests or not wrote or not looks_like_write_tests(task):
+        return ""
+    return (
+        "not done. No suite run has passed since the tests were written, "
+        "so they are not yet known to be collected or to pass. "
+        "Action: run Argv: -m unittest discover -s tests -q"
+    )
+
+
 def refuse_app_done(task: str, project: Path) -> str:
     """Refuse done while list/show/http/mocked tests are still missing."""
     from harness.scan.app_spec import (

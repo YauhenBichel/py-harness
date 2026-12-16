@@ -7,13 +7,20 @@ what changed for someone using the harness, with the issue it closes.
 
 ### Added
 
+- `scripts/measure/probe_names.py` measures whether the 8B's first turn
+  still adds `def calc` or `(x, y)` and whether `refuse_opaque_names`
+  catches it, judging only the added lines as the gate does. Nine runs on
+  `llama3.1:8b`: `calc` only when the task asked for it, no unasked opaque
+  name. Rows in `docs/experiments/def-calc.json`; notes in
+  [Small models, classic development](docs/investigations/small-llm-harness.md).
+  `skill_probe` gains a per-call timeout, explicit skills and temporary
+  skill overrides. ([#101](https://github.com/YauhenBichel/py-harness/issues/101))
 - `scripts/measure/probe_models.py` runs the same first-turn probe for
   two models and tables the intended first Action and file per task.
   `qwen2.5-coder:7b` scored 4 / 15 against `llama3.1:8b`'s 10 / 15; it
   mostly answered in Markdown with no `Action:` line, so the default stays
   the 8B. Rows in `docs/experiments/qwen-vs-llama.json`; notes in
-  [Hub models](docs/investigations/hub-models.md). `skill_probe` gains a
-  per-call timeout, explicit skills and temporary skill overrides.
+  [Hub models](docs/investigations/hub-models.md).
   ([#91](https://github.com/YauhenBichel/py-harness/issues/91))
 
 ### Changed

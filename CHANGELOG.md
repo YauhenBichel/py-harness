@@ -5,6 +5,17 @@ what changed for someone using the harness, with the issue it closes.
 
 ## Unreleased
 
+### Added
+
+- `scripts/measure/probe_skills.py` builds the first Action matrix for
+  every kit skill: one task each, the skill loaded alone, three runs, and
+  an offline check that the picker would load it. On `llama3.1:8b` 6 of 24
+  skills keep their intended first Action; six more draft `patch` where
+  the skill says `edit`. Rows in `docs/experiments/first-action-matrix.json`;
+  notes in [Everyday skills](docs/investigations/everyday-skills.md).
+  `skill_probe` gains a per-call timeout, explicit skills and temporary
+  skill overrides. ([#89](https://github.com/YauhenBichel/py-harness/issues/89))
+
 ### Changed
 
 - The rules that judge a proposed change now live in four modules, one

@@ -101,6 +101,36 @@ before a passing run is refused.
 Do not publish a new skill until `skill_probe.py` shows the intended
 `action` with `"prelude": true`.
 
+## A generic algorithm skill (16 Dec 2026)
+
+Issue #90 asked whether `write-algorithm` still parses without its baked
+binary search. `scripts/measure/probe_algorithm.py` loads the skill alone,
+prelude on, against `eval/fixtures/add_feature_pkg`. Control is the kit
+skill as shipped. Generic is the same skill in the probe's temporary copy
+with the function taken out: one `Action: edit`, `Path: pkg/<noun>.py`
+and a three-line stub. Three runs per cell, `llama3.1:8b`, laptop
+Ollama 0.33.3. Raw rows: `docs/experiments/generic-algorithm.json`.
+
+| Variant | Task | Parsed (edit or patch) | Named for the task | Paths |
+| --- | --- | --- | --- | --- |
+| control | implement binary search | 3 / 3 | 3 / 3 | `pkg/binary_search.py` ×3 |
+| control | implement a stack | 2 / 3 | 2 / 3 | `pkg/stack.py` ×2, one turn wrote `Action: skill` |
+| generic | implement binary search | 3 / 3 | 3 / 3 | `pkg/index_of.py` ×3 |
+| generic | implement a stack | 3 / 3 | 1 / 3 | `pkg/index_of.py` ×2, `pkg/stack.py` |
+
+- The generic skill parses at least as well as the baked one (6 / 6
+  against 5 / 6), so dropping the copied function does not cost the
+  first Action.
+- The `index_of` name did not go away. It comes from the harness, not
+  the skill: `everyday_example_path` in `src/harness/task.py` hands the
+  brief `First Action: edit Path: pkg/index_of.py` for every algorithm
+  task. Without a function to copy, the 8B leans on that path more, and
+  two of three stacks landed in `pkg/index_of.py`.
+
+Verdict: a generic skill still parses, so #86 can retarget names. The
+retarget has to change the default path in `task.py` together with
+`SKILL.md`, or the stack keeps landing in `index_of.py`.
+
 ## Do not
 
 - Do not train more 0.5B to “learn skills”.

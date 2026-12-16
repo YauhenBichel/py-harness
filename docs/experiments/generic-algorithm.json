@@ -1,0 +1,357 @@
+{
+  "issue": 90,
+  "date": "2026-12-16",
+  "commit": "5b25996",
+  "engine": "ollama",
+  "model": "llama3.1:8b",
+  "repeat": 3,
+  "max_tokens": 400,
+  "generic_body": "---\nname: write-algorithm\ndescription: Adds one named algorithm (binary search, stack, tally of edges) plus a later AAA test. Use for data structures and algorithms.\n---\n\nOne function or class, named for the algorithm the task names. Readable names. Return a useful value. Do not write the test in this Action.\n\nAction: edit\nPath: pkg/<noun>.py\ndef <verb_noun>(items: list[int]) -> int:\n    \"\"\"The algorithm the task names.\"\"\"\n    ...\n",
+  "table": {
+    "control": {
+      "search": {
+        "runs": 3,
+        "parsed": 3,
+        "named": 3,
+        "paths": [
+          "pkg/binary_search.py",
+          "pkg/binary_search.py",
+          "pkg/binary_search.py"
+        ]
+      },
+      "stack": {
+        "runs": 3,
+        "parsed": 2,
+        "named": 2,
+        "paths": [
+          "",
+          "pkg/stack.py",
+          "pkg/stack.py"
+        ]
+      }
+    },
+    "generic": {
+      "search": {
+        "runs": 3,
+        "parsed": 3,
+        "named": 3,
+        "paths": [
+          "pkg/index_of.py",
+          "pkg/index_of.py",
+          "pkg/index_of.py"
+        ]
+      },
+      "stack": {
+        "runs": 3,
+        "parsed": 3,
+        "named": 1,
+        "paths": [
+          "pkg/index_of.py",
+          "pkg/stack.py",
+          "pkg/index_of.py"
+        ]
+      }
+    }
+  },
+  "verdict": "a generic skill still parses, so #86 can retarget names",
+  "rows": [
+    {
+      "model": "llama3.1:8b",
+      "task": "implement binary search",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-algorithm"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/binary_search.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 2.8,
+      "draft_head": "Action: edit\nPath: pkg/binary_search.py\ndef binary_search(sorted_items: list[int], target: int) -> int:\n    # implementation of binary search algorithm",
+      "draft": "Action: edit\nPath: pkg/binary_search.py\ndef binary_search(sorted_items: list[int], target: int) -> int:\n    # implementation of binary search algorithm",
+      "variant": "control",
+      "case": "search",
+      "parse_ok": true,
+      "named_ok": true,
+      "names": [
+        "binary_search"
+      ]
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "implement binary search",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-algorithm"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/binary_search.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 1.7,
+      "draft_head": "Action: edit \nPath: pkg/binary_search.py \ndef binary_search(sorted_items: list[int], target: int) -> int: \n    # function implementation here",
+      "draft": "Action: edit \nPath: pkg/binary_search.py \ndef binary_search(sorted_items: list[int], target: int) -> int: \n    # function implementation here",
+      "variant": "control",
+      "case": "search",
+      "parse_ok": true,
+      "named_ok": true,
+      "names": [
+        "binary_search"
+      ]
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "implement binary search",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-algorithm"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/binary_search.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 1.7,
+      "draft_head": "Action: edit\nPath: pkg/binary_search.py\ndef binary_search(sorted_items: list[int], target: int) -> int:\n    # insert code here",
+      "draft": "Action: edit\nPath: pkg/binary_search.py\ndef binary_search(sorted_items: list[int], target: int) -> int:\n    # insert code here",
+      "variant": "control",
+      "case": "search",
+      "parse_ok": true,
+      "named_ok": true,
+      "names": [
+        "binary_search"
+      ]
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "implement a stack",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-algorithm"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "skill",
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 0.7,
+      "draft_head": "Action: skill \nName: write-algorithm",
+      "draft": "Action: skill \nName: write-algorithm",
+      "variant": "control",
+      "case": "stack",
+      "parse_ok": false,
+      "named_ok": false,
+      "names": []
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "implement a stack",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-algorithm"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/stack.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 1.1,
+      "draft_head": "Action: edit\nPath: pkg/stack.py\ndef create_stack() -> list:\n    return []",
+      "draft": "Action: edit\nPath: pkg/stack.py\ndef create_stack() -> list:\n    return []",
+      "variant": "control",
+      "case": "stack",
+      "parse_ok": true,
+      "named_ok": true,
+      "names": [
+        "create_stack"
+      ]
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "implement a stack",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-algorithm"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/stack.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 1.5,
+      "draft_head": "Action: edit\nPath: pkg/stack.py\ndef is_empty(stack: list) -> bool:\n    return len(stack) == 0",
+      "draft": "Action: edit\nPath: pkg/stack.py\ndef is_empty(stack: list) -> bool:\n    return len(stack) == 0",
+      "variant": "control",
+      "case": "stack",
+      "parse_ok": true,
+      "named_ok": true,
+      "names": [
+        "is_empty"
+      ]
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "implement binary search",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-algorithm"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/index_of.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 7.9,
+      "draft_head": "Action: edit\nPath: pkg/index_of.py\ndef binary_search(arr: list[int], target: int) -> int:\n    \"\"\"Return the index of the target element, or -1 if not found.\"\"\"\n    ...",
+      "draft": "Action: edit\nPath: pkg/index_of.py\ndef binary_search(arr: list[int], target: int) -> int:\n    \"\"\"Return the index of the target element, or -1 if not found.\"\"\"\n    ...",
+      "variant": "generic",
+      "case": "search",
+      "parse_ok": true,
+      "named_ok": true,
+      "names": [
+        "binary_search"
+      ]
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "implement binary search",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-algorithm"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/index_of.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 1.6,
+      "draft_head": "Action: edit\nPath: pkg/index_of.py\ndef binary_search(arr: list[int]) -> int:\n    \"\"\"The algorithm to implement.\"\"\"\n    # ...",
+      "draft": "Action: edit\nPath: pkg/index_of.py\ndef binary_search(arr: list[int]) -> int:\n    \"\"\"The algorithm to implement.\"\"\"\n    # ...",
+      "variant": "generic",
+      "case": "search",
+      "parse_ok": true,
+      "named_ok": true,
+      "names": [
+        "binary_search"
+      ]
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "implement binary search",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-algorithm"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/index_of.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 2.1,
+      "draft_head": "Action: edit\nPath: pkg/index_of.py\ndef binary_search(target: int, array: list[int]) -> int:\n    \"\"\"Find the index of the target element in the array.\"\"\"\n    # implementation details",
+      "draft": "Action: edit\nPath: pkg/index_of.py\ndef binary_search(target: int, array: list[int]) -> int:\n    \"\"\"Find the index of the target element in the array.\"\"\"\n    # implementation details",
+      "variant": "generic",
+      "case": "search",
+      "parse_ok": true,
+      "named_ok": true,
+      "names": [
+        "binary_search"
+      ]
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "implement a stack",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-algorithm"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/index_of.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 1.9,
+      "draft_head": "Action: edit\nPath: pkg/index_of.py\ndef is_empty(stack: list[int]) -> bool:\n    \"\"\"The task is implement a stack.\"\"\"\n    return len(stack) == 0",
+      "draft": "Action: edit\nPath: pkg/index_of.py\ndef is_empty(stack: list[int]) -> bool:\n    \"\"\"The task is implement a stack.\"\"\"\n    return len(stack) == 0",
+      "variant": "generic",
+      "case": "stack",
+      "parse_ok": true,
+      "named_ok": false,
+      "names": [
+        "is_empty"
+      ]
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "implement a stack",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-algorithm"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/stack.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 1.6,
+      "draft_head": "Action: edit\nPath: pkg/stack.py\ndef push_pop(stack: list[int]) -> bool:\n    \"\"\"The algorithm the task names.\"\"\"\n    ...",
+      "draft": "Action: edit\nPath: pkg/stack.py\ndef push_pop(stack: list[int]) -> bool:\n    \"\"\"The algorithm the task names.\"\"\"\n    ...",
+      "variant": "generic",
+      "case": "stack",
+      "parse_ok": true,
+      "named_ok": true,
+      "names": [
+        "push_pop"
+      ]
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "implement a stack",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-algorithm"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/index_of.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 1.4,
+      "draft_head": "Action: edit\nPath: pkg/index_of.py\ndef push(item: int) -> None:\n    self.stack.append(item)",
+      "draft": "Action: edit\nPath: pkg/index_of.py\ndef push(item: int) -> None:\n    self.stack.append(item)",
+      "variant": "generic",
+      "case": "stack",
+      "parse_ok": true,
+      "named_ok": false,
+      "names": [
+        "push"
+      ]
+    }
+  ]
+}

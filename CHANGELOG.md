@@ -5,6 +5,18 @@ what changed for someone using the harness, with the issue it closes.
 
 ## Unreleased
 
+### Added
+
+- `scripts/measure/probe_algorithm.py` compares the shipped
+  `write-algorithm` skill with a generic one (stub, no baked binary
+  search) on a search and a stack task. On `llama3.1:8b` the generic skill
+  parsed 6 / 6 against 5 / 6, but two of three stacks still went to
+  `pkg/index_of.py`, the default path `task.py` puts in the brief. Rows in
+  `docs/experiments/generic-algorithm.json`; notes in
+  [Everyday skills](docs/investigations/everyday-skills.md).
+  `skill_probe` gains a per-call timeout, explicit skills and temporary
+  skill overrides. ([#90](https://github.com/YauhenBichel/py-harness/issues/90))
+
 ### Changed
 
 - The rules that judge a proposed change now live in four modules, one

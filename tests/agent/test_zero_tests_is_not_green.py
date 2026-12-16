@@ -29,6 +29,7 @@ from harness.agent.policy import (  # noqa: E402
     ran_no_tests,
     refuse_done,
 )
+from harness.agent.loop import _suite_passed  # noqa: E402
 
 DISCOUNT = "def apply_discount(total, percent):\n    return round(total * (1 - percent / 100), 2)\n"
 
@@ -148,9 +149,6 @@ class ZeroTestsDoesNotMarkTheSuiteAsRunTest(unittest.TestCase):
         self.assertTrue(state.ran_tests)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class TheLoopIsToldTest(unittest.TestCase):
     """The helper being right is not the same as the loop using it."""
@@ -234,21 +232,23 @@ class TheFinishGateIsToldTest(unittest.TestCase):
         (root / "tests").mkdir()
         (root / "pricing.py").write_text(DISCOUNT, encoding="utf-8")
         (root / "tests" / name).write_text(body, encoding="utf-8")
-        state = LoopState(
-            task=self.TASK,
-            project=root,
-            wrote_something=True,
-            last_path=f"tests/{name}",
-            ran_tests=False,
-        )
-        turn = SimpleNamespace(
-            action="done", path=f"tests/{name}", summary=self.SUMMARY
-        )
         proc = subprocess.run(
             [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"],
             cwd=root, capture_output=True, text=True, timeout=60, check=False,
         )
         discovery = f"exit {proc.returncode}\n{proc.stdout}{proc.stderr}"
+        # What the loop records after running that suite, so the gate
+        # sees the same evidence a real run would have.
+        state = LoopState(
+            task=self.TASK,
+            project=root,
+            wrote_something=True,
+            last_path=f"tests/{name}",
+            ran_tests=_suite_passed(discovery),
+        )
+        turn = SimpleNamespace(
+            action="done", path=f"tests/{name}", summary=self.SUMMARY
+        )
         return refuse_done(state, turn), discovery
 
     def test_the_orphan_method_is_refused(self) -> None:
@@ -275,3 +275,136 @@ class TheFinishGateIsToldTest(unittest.TestCase):
                 with tempfile.TemporaryDirectory() as tmp:
                     blocked, discovery = self._done_over(tmp, name, body)
                 self.assertEqual(bool(blocked), ran_no_tests(discovery))
+
+
+class DoneNeedsTheTestsToHaveRunTest(unittest.TestCase):
+    """Reading the test file is not running it. Issue #173.
+
+    A `TestCase` method that calls the symbol passes the oracle whether
+    or not the file imports and whether or not the assertion holds.
+    "done" on a write-tests task needs a suite run that collected and
+    passed something since the last write.
+    """
+
+    TASK = "write tests for apply_discount"
+    NO_UNITTEST_IMPORT = (
+        "from pricing import apply_discount\n\n\n"
+        "class TestApplyDiscount(unittest.TestCase):\n"
+        "    def test_apply_discount(self) -> None:\n"
+        "        self.assertEqual(apply_discount(100.0, 25.0), 75.0)\n"
+    )
+    WRONG_EXPECTATION = REAL_TEST.replace("75.0", "70.0")
+
+    def _gate(self, body: str, *, ran_tests: bool | None = None) -> tuple[str, str]:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "tests").mkdir()
+            (root / "pricing.py").write_text(DISCOUNT, encoding="utf-8")
+            (root / "tests" / "test_pricing.py").write_text(body, encoding="utf-8")
+            proc = subprocess.run(
+                [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"],
+                cwd=root, capture_output=True, text=True, timeout=60, check=False,
+            )
+            discovery = f"exit {proc.returncode}\n{proc.stdout}{proc.stderr}"
+            state = LoopState(
+                task=self.TASK,
+                project=root,
+                wrote_something=True,
+                last_path="tests/test_pricing.py",
+                ran_tests=_suite_passed(discovery) if ran_tests is None else ran_tests,
+            )
+            turn = SimpleNamespace(
+                action="done", path="tests/test_pricing.py", summary="Tests added."
+            )
+            return refuse_done(state, turn), discovery
+
+    def test_a_real_test_case_that_never_ran_is_sent_to_run(self) -> None:
+        blocked, _ = self._gate(REAL_TEST, ran_tests=False)
+        self.assertIn("not done", blocked)
+        self.assertIn("Action: run Argv: -m unittest discover -s tests -q", blocked)
+
+    def test_a_test_file_that_does_not_import_is_refused(self) -> None:
+        """A TestCase with no `import unittest` reads well and errors."""
+        blocked, discovery = self._gate(self.NO_UNITTEST_IMPORT)
+        self.assertFalse(_suite_passed(discovery))
+        self.assertIn("Action: run", blocked)
+
+    def test_a_failing_assertion_is_refused(self) -> None:
+        blocked, discovery = self._gate(self.WRONG_EXPECTATION)
+        self.assertTrue(discovery.startswith("exit 1"))
+        self.assertIn("Action: run", blocked)
+
+    def test_a_green_run_finishes(self) -> None:
+        blocked, discovery = self._gate(REAL_TEST)
+        self.assertTrue(_suite_passed(discovery))
+        self.assertEqual(blocked, "")
+
+
+class TheRuleAloneTest(unittest.TestCase):
+    def test_other_tasks_are_left_to_their_own_rules(self) -> None:
+        from harness.skillkit.refuse_finish import refuse_untested_tests
+
+        got = refuse_untested_tests("explain apply_discount", False, wrote=True)
+        self.assertEqual(got, "")
+
+    def test_nothing_written_is_left_to_the_empty_done_rule(self) -> None:
+        from harness.skillkit.refuse_finish import refuse_untested_tests
+
+        got = refuse_untested_tests("write tests for apply_discount", False, wrote=False)
+        self.assertEqual(got, "")
+
+    def test_a_passing_run_is_enough(self) -> None:
+        from harness.skillkit.refuse_finish import refuse_untested_tests
+
+        got = refuse_untested_tests("write tests for apply_discount", True, wrote=True)
+        self.assertEqual(got, "")
+
+
+AAA_TEST = (
+    "import unittest\n\n"
+    "from pricing import apply_discount\n\n\n"
+    "class TestApplyDiscount(unittest.TestCase):\n"
+    "    def test_apply_discount_takes_a_quarter_off(self) -> None:\n"
+    "        total = 100.0\n"
+    "        percent = 25.0\n"
+    "        got = apply_discount(total, percent)\n"
+    "        self.assertEqual(got, 75.0)\n"
+)
+
+
+class AWriteAfterAGreenRunIsUntestedTest(unittest.TestCase):
+    """A pass is evidence about the files as they were when it ran.
+
+    The loop kept `ran_tests` for the rest of the run, so a green suite
+    followed by a broken test file still let `done` through.
+    """
+
+    def test_a_write_clears_an_earlier_pass(self) -> None:
+        from harness.agent.loop import Agent
+        from harness.agent.options import AgentOptions
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "tests").mkdir()
+            (root / "pricing.py").write_text(DISCOUNT, encoding="utf-8")
+            task = "write tests for apply_discount"
+            agent = Agent(AgentOptions(project=root, task=task))
+            state = LoopState(task=task, project=root, ran_tests=True)
+            run = SimpleNamespace(
+                options=AgentOptions(project=root, task=task),
+                preamble=SimpleNamespace(target=None),
+                writes=[],
+            )
+            turn = SimpleNamespace(
+                action="patch", path="tests/test_pricing.py", find="", replace="",
+                append=AAA_TEST, source="", argv=(), summary="", name="",
+                query="", pattern="", scope="", number="", title="", body="",
+            )
+            result = agent._carry_out(turn, state, run)
+        self.assertTrue(result.startswith(("patched", "wrote")), result)
+        self.assertTrue(state.wrote_something)
+        self.assertFalse(state.ran_tests)
+
+
+if __name__ == "__main__":
+    unittest.main()

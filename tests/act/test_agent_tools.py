@@ -54,8 +54,24 @@ class AgentToolsTest(unittest.TestCase):
                 "def four():\n    return 4\n",
                 encoding="utf-8",
             )
-            result = edit_py(root, "kitchen.py", "def one():\n    return 1\n")
+            result = edit_py(root, "kitchen.py", "def five():\n    return 5\n")
             self.assertIn("already has 4", result)
+            self.assertIn("def four", dest.read_text(encoding="utf-8"))
+
+    def test_redrafting_one_function_of_a_god_module_cannot_wipe_it(self) -> None:
+        """No new definition, so not the layout rule; the short-draft guard holds."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            dest = root / "kitchen.py"
+            dest.write_text(
+                "def one():\n    return 1\n\n"
+                "def two():\n    return 2\n\n"
+                "def three():\n    return 3\n\n"
+                "def four():\n    return 4\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "use Action: patch"):
+                edit_py(root, "kitchen.py", "def one():\n    return 1\n")
             self.assertIn("def four", dest.read_text(encoding="utf-8"))
 
     def test_patch_append_adds_function(self) -> None:

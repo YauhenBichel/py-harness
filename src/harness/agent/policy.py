@@ -44,10 +44,8 @@ from harness.locate import (
 )
 from harness.skillkit.catalog import get_skill, render_skill
 from harness.scan.names import undefined_in_file
-from harness.skillkit.refuse_change import (
-    refuse_god_target,
-    refuse_smell_wrong_file,
-)
+from harness.skillkit.refuse_layout import refuse_god_target
+from harness.skillkit.refuse_names import refuse_smell_wrong_file
 from harness.skillkit.refuse_finish import (
     refuse_app_done,
     refuse_done_oracle,

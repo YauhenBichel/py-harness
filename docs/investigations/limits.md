@@ -197,6 +197,39 @@ runs measuring nothing, caught only because a task recorded as failing
 had suddenly become perfect.
 
 
+## The patch that could not land
+
+Issue #159 recorded three ways one task failed: the steps ran out, a
+refused draft came back unchanged, and a run said `done` with nothing
+written. Each shape was driven through the loop with a scripted model.
+The harness already handled all three. None was reported as finished,
+a repeated draft was refused without running again, and a bare "the
+line is already correct" was reported as unfinished.
+
+Driving the right answer is what showed the defect. The one-line
+`Find:`/`Replace:` that adds the field was refused:
+
+```
+SoC: library code is not in scripts/. Use pkg/<noun>.py
+```
+
+The layout rule looked for any `def` in the file as the change would
+leave it. So every edit to a `scripts/` file without a `def main` was
+refused, and so was every edit to a module with four or more functions.
+With that fixed, the next refusal was `opaque parameter x`, for a helper
+the file already had. The rules for opaque names, `open()` without an
+encoding, `curl` and `os.system`, platform paths, workflow YAML and
+`def test_` in an implementation file all read the whole draft.
+
+The layout rule now fires only when the change defines a top-level name
+the file did not have. It compares names, not counts, because an `edit`
+draft may hold only the new functions. The line-by-line rules read only
+the lines the change adds.
+
+So "the run still does not finish the job" above had a second cause, on
+the harness side: no model could have finished it.
+
+
 ## A rule the model could not see
 
 The architecture test here refuses a function over eighty lines, so the

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 # The oracle reuses one draft rule: a half-finished rename is a
 # reason to refuse a finish as well as a draft.
-from harness.skillkit.refuse_change import refuse_rename_incomplete
+from harness.skillkit.refuse_names import refuse_rename_incomplete
 
 """SoC / readable-name guards. Deterministic. No model."""
 import ast
@@ -264,10 +264,6 @@ def refuse_untested_tests(task: str, ran_tests: bool, *, wrote: bool = True) -> 
         "so they are not yet known to be collected or to pass. "
         "Action: run Argv: -m unittest discover -s tests -q"
     )
-
-
-def refuse_package_done(task: str, ran_tests: bool, wrote: bool = True) -> str:
-    return refuse_write_done(task, ran_tests, wrote=wrote)
 
 
 def refuse_app_done(task: str, project: Path) -> str:

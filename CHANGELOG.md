@@ -5,8 +5,28 @@ what changed for someone using the harness, with the issue it closes.
 
 ## Unreleased
 
+### Changed
+
+- The rules that judge a proposed change now live in four modules, one
+  per question: `skillkit/refuse_names.py` (opaque names, undefined or
+  dropped definitions, half-done renames), `skillkit/refuse_layout.py`
+  (which file the code belongs in), `skillkit/refuse_platform.py` (shell
+  fetches, operations files, platform paths) and
+  `skillkit/refuse_change.py` (test and stub rules). Rules that judge
+  whether a run may finish stay in `skillkit/refuse_finish.py`. No rule
+  or message changed. The unused alias `refuse_package_done` is gone;
+  call `refuse_write_done`. ([#98](https://github.com/YauhenBichel/py-harness/issues/98))
+
 ### Fixed
 
+- A small edit to an existing file is no longer refused for code the
+  file already held. The layout rule refused every change to a
+  `scripts/` file without `main` and to any module with four or more
+  functions, so adding one field to a dict could not land. It now fires
+  only when the change adds a new top-level function or class. The rules
+  for opaque names, `open()` encodings, shell fetches, platform paths,
+  workflow YAML and test functions in implementation files now judge
+  only the lines a change adds. ([#159](https://github.com/YauhenBichel/py-harness/issues/159))
 - A "write tests" run no longer says `done` before the suite has run
   green: the tests must be collected and pass after the last write.
   A test file that does not import, or whose assertion fails, is sent

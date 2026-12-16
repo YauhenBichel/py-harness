@@ -22,6 +22,14 @@ what changed for someone using the harness, with the issue it closes.
   the skill says `edit`. Rows in `docs/experiments/first-action-matrix.json`;
   notes in [Everyday skills](docs/investigations/everyday-skills.md).
   ([#89](https://github.com/YauhenBichel/py-harness/issues/89))
+- `scripts/measure/probe_algorithm.py` compares the shipped
+  `write-algorithm` skill with a generic one (stub, no baked binary
+  search) on a search and a stack task. On `llama3.1:8b` the generic skill
+  parsed 6 / 6 against 5 / 6, but two of three stacks still went to
+  `pkg/index_of.py`, the default path `task.py` puts in the brief. Rows in
+  `docs/experiments/generic-algorithm.json`; notes in
+  [Everyday skills](docs/investigations/everyday-skills.md).
+  ([#90](https://github.com/YauhenBichel/py-harness/issues/90))
 
 ### Changed
 

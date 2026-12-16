@@ -7,6 +7,14 @@ what changed for someone using the harness, with the issue it closes.
 
 ### Added
 
+- `scripts/measure/probe_names.py` measures whether the 8B's first turn
+  still adds `def calc` or `(x, y)` and whether `refuse_opaque_names`
+  catches it, judging only the added lines as the gate does. Nine runs on
+  `llama3.1:8b`: `calc` only when the task asked for it, no unasked opaque
+  name. Rows in `docs/experiments/def-calc.json`; notes in
+  [Small models, classic development](docs/investigations/small-llm-harness.md).
+  `skill_probe` gains a per-call timeout, explicit skills and temporary
+  skill overrides. ([#101](https://github.com/YauhenBichel/py-harness/issues/101))
 - `scripts/measure/probe_algorithm.py` compares the shipped
   `write-algorithm` skill with a generic one (stub, no baked binary
   search) on a search and a stack task. On `llama3.1:8b` the generic skill
@@ -14,8 +22,7 @@ what changed for someone using the harness, with the issue it closes.
   `pkg/index_of.py`, the default path `task.py` puts in the brief. Rows in
   `docs/experiments/generic-algorithm.json`; notes in
   [Everyday skills](docs/investigations/everyday-skills.md).
-  `skill_probe` gains a per-call timeout, explicit skills and temporary
-  skill overrides. ([#90](https://github.com/YauhenBichel/py-harness/issues/90))
+  ([#90](https://github.com/YauhenBichel/py-harness/issues/90))
 
 ### Changed
 

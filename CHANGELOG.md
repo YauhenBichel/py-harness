@@ -5,6 +5,17 @@ what changed for someone using the harness, with the issue it closes.
 
 ## Unreleased
 
+### Added
+
+- `scripts/measure/probe_names.py` measures whether the 8B's first turn
+  still adds `def calc` or `(x, y)` and whether `refuse_opaque_names`
+  catches it, judging only the added lines as the gate does. Nine runs on
+  `llama3.1:8b`: `calc` only when the task asked for it, no unasked opaque
+  name. Rows in `docs/experiments/def-calc.json`; notes in
+  [Small models, classic development](docs/investigations/small-llm-harness.md).
+  `skill_probe` gains a per-call timeout, explicit skills and temporary
+  skill overrides. ([#101](https://github.com/YauhenBichel/py-harness/issues/101))
+
 ### Changed
 
 - The rules that judge a proposed change now live in four modules, one

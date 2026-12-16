@@ -15,6 +15,13 @@ what changed for someone using the harness, with the issue it closes.
   [Small models, classic development](docs/investigations/small-llm-harness.md).
   `skill_probe` gains a per-call timeout, explicit skills and temporary
   skill overrides. ([#101](https://github.com/YauhenBichel/py-harness/issues/101))
+- `scripts/measure/probe_skills.py` builds the first Action matrix for
+  every kit skill: one task each, the skill loaded alone, three runs, and
+  an offline check that the picker would load it. On `llama3.1:8b` 6 of 24
+  skills keep their intended first Action; six more draft `patch` where
+  the skill says `edit`. Rows in `docs/experiments/first-action-matrix.json`;
+  notes in [Everyday skills](docs/investigations/everyday-skills.md).
+  ([#89](https://github.com/YauhenBichel/py-harness/issues/89))
 - `scripts/measure/probe_models.py` runs the same first-turn probe for
   two models and tables the intended first Action and file per task.
   `qwen2.5-coder:7b` scored 4 / 15 against `llama3.1:8b`'s 10 / 15; it

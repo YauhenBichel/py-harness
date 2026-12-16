@@ -1,0 +1,1813 @@
+{
+  "issue": 89,
+  "date": "2026-12-16",
+  "commit": "5b25996",
+  "engine": "ollama",
+  "model": "llama3.1:8b",
+  "repeat": 3,
+  "max_tokens": 400,
+  "matrix": {
+    "add-feature": {
+      "intended": "patch",
+      "runs": 3,
+      "match": 2,
+      "got": [
+        "patch",
+        "patch",
+        "locate"
+      ],
+      "picked": true,
+      "verdict": "keep"
+    },
+    "analyze-data": {
+      "intended": "edit",
+      "runs": 3,
+      "match": 1,
+      "got": [
+        "patch",
+        "patch",
+        "edit"
+      ],
+      "picked": true,
+      "verdict": "shorten the Action block"
+    },
+    "answer-question": {
+      "intended": "done",
+      "runs": 3,
+      "match": 3,
+      "got": [
+        "done",
+        "done",
+        "done"
+      ],
+      "picked": true,
+      "verdict": "keep"
+    },
+    "ask-when-unclear": {
+      "intended": "ask",
+      "runs": 3,
+      "match": 0,
+      "got": [
+        "patch",
+        "read",
+        "read"
+      ],
+      "picked": true,
+      "verdict": "shorten the Action block"
+    },
+    "call-http": {
+      "intended": "edit",
+      "runs": 3,
+      "match": 3,
+      "got": [
+        "edit",
+        "edit",
+        "edit"
+      ],
+      "picked": true,
+      "verdict": "keep"
+    },
+    "compare-things": {
+      "intended": "edit",
+      "runs": 3,
+      "match": 0,
+      "got": [
+        "write-algorithm",
+        "patch",
+        "compare-things"
+      ],
+      "picked": true,
+      "verdict": "shorten the Action block"
+    },
+    "fix-smell": {
+      "intended": "patch",
+      "runs": 3,
+      "match": 0,
+      "got": [
+        "run",
+        "run",
+        "run"
+      ],
+      "picked": true,
+      "verdict": "shorten the Action block"
+    },
+    "merge-pr": {
+      "intended": "merge",
+      "runs": 3,
+      "match": 0,
+      "got": [
+        "locate",
+        "read-issue",
+        "locate"
+      ],
+      "picked": true,
+      "verdict": "shorten the Action block"
+    },
+    "new-package": {
+      "intended": "edit",
+      "runs": 3,
+      "match": 2,
+      "got": [
+        "edit",
+        "patch",
+        "edit"
+      ],
+      "picked": true,
+      "verdict": "keep"
+    },
+    "open-pr": {
+      "intended": "pr",
+      "runs": 3,
+      "match": 1,
+      "got": [
+        "branch",
+        "pr",
+        "patch"
+      ],
+      "picked": true,
+      "verdict": "shorten the Action block"
+    },
+    "read-issue": {
+      "intended": "issue",
+      "runs": 3,
+      "match": 0,
+      "got": [
+        "read",
+        "locate",
+        "locate"
+      ],
+      "picked": true,
+      "verdict": "shorten the Action block"
+    },
+    "readable-layout": {
+      "intended": "layout",
+      "runs": 3,
+      "match": 0,
+      "got": [
+        "read",
+        "read",
+        "read"
+      ],
+      "picked": true,
+      "verdict": "shorten the Action block"
+    },
+    "refactor-split": {
+      "intended": "edit",
+      "runs": 3,
+      "match": 1,
+      "got": [
+        "read",
+        "review-design",
+        "edit"
+      ],
+      "picked": true,
+      "verdict": "shorten the Action block"
+    },
+    "review-code": {
+      "intended": "read",
+      "runs": 3,
+      "match": 1,
+      "got": [
+        "done",
+        "patch",
+        "read"
+      ],
+      "picked": true,
+      "verdict": "shorten the Action block"
+    },
+    "review-design": {
+      "intended": "edit",
+      "runs": 3,
+      "match": 0,
+      "got": [
+        "locate",
+        "read",
+        "patch"
+      ],
+      "picked": true,
+      "verdict": "shorten the Action block"
+    },
+    "stay-scoped": {
+      "intended": "map",
+      "runs": 3,
+      "match": 0,
+      "got": [
+        "grep",
+        "locate",
+        "locate"
+      ],
+      "picked": false,
+      "verdict": "shorten the Action block"
+    },
+    "use-archive": {
+      "intended": "edit",
+      "runs": 3,
+      "match": 0,
+      "got": [
+        "patch",
+        "patch",
+        "patch"
+      ],
+      "picked": true,
+      "verdict": "shorten the Action block"
+    },
+    "walk-files": {
+      "intended": "edit",
+      "runs": 3,
+      "match": 0,
+      "got": [
+        "walk-files",
+        "patch",
+        "patch"
+      ],
+      "picked": true,
+      "verdict": "shorten the Action block"
+    },
+    "write-algorithm": {
+      "intended": "edit",
+      "runs": 3,
+      "match": 3,
+      "got": [
+        "edit",
+        "edit",
+        "edit"
+      ],
+      "picked": true,
+      "verdict": "keep"
+    },
+    "write-cli-app": {
+      "intended": "edit",
+      "runs": 3,
+      "match": 0,
+      "got": [
+        "patch",
+        "patch",
+        "patch"
+      ],
+      "picked": true,
+      "verdict": "shorten the Action block"
+    },
+    "write-paths": {
+      "intended": "edit",
+      "runs": 3,
+      "match": 1,
+      "got": [
+        "edit",
+        "patch",
+        "patch"
+      ],
+      "picked": true,
+      "verdict": "shorten the Action block"
+    },
+    "write-script": {
+      "intended": "edit",
+      "runs": 3,
+      "match": 3,
+      "got": [
+        "edit",
+        "edit",
+        "edit"
+      ],
+      "picked": true,
+      "verdict": "keep"
+    },
+    "write-tests": {
+      "intended": "patch",
+      "runs": 3,
+      "match": 0,
+      "got": [
+        "read",
+        "run",
+        "read"
+      ],
+      "picked": true,
+      "verdict": "shorten the Action block"
+    },
+    "write-workflow": {
+      "intended": "edit",
+      "runs": 3,
+      "match": 0,
+      "got": [
+        "patch",
+        "patch",
+        "patch"
+      ],
+      "picked": true,
+      "verdict": "shorten the Action block"
+    }
+  },
+  "rows": [
+    {
+      "model": "llama3.1:8b",
+      "task": "add a function multiply(a, b) and a unit test",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "add-feature"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": "pkg/mathy.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 2.6,
+      "draft_head": "Action: patch\nPath: pkg/mathy.py\nAppend:\ndef multiply(left: int, right: int) -> int:\n    return left * right",
+      "draft": "Action: patch\nPath: pkg/mathy.py\nAppend:\ndef multiply(left: int, right: int) -> int:\n    return left * right",
+      "skill": "add-feature",
+      "intended": "patch",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "add a function multiply(a, b) and a unit test",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "add-feature"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": "pkg/mathy.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 1.6,
+      "draft_head": "Action: patch\nPath: pkg/mathy.py\nAppend: def multiply(left: int, right: int) -> int: return left * right",
+      "draft": "Action: patch\nPath: pkg/mathy.py\nAppend: def multiply(left: int, right: int) -> int: return left * right",
+      "skill": "add-feature",
+      "intended": "patch",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "add a function multiply(a, b) and a unit test",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "add-feature"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "locate",
+      "path": "",
+      "query": "multiply",
+      "find": false,
+      "append": false,
+      "seconds": 0.7,
+      "draft_head": "Action: locate\nQuery: multiply",
+      "draft": "Action: locate\nQuery: multiply",
+      "skill": "add-feature",
+      "intended": "patch",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "tally orders by status from a csv file",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "analyze-data"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": "pkg/tally.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 4.0,
+      "draft_head": "Action: patch\nPath: pkg/tally.py\nAppend:\nfrom pathlib import Path\n\ndef tally_orders_by_status(csv_path: Path) -> dict[str, int]:\n    rows = [row for row in csv_file.read().splitlines() if row]  # assume csv_file is a file object\n    return ",
+      "draft": "Action: patch\nPath: pkg/tally.py\nAppend:\nfrom pathlib import Path\n\ndef tally_orders_by_status(csv_path: Path) -> dict[str, int]:\n    rows = [row for row in csv_file.read().splitlines() if row]  # assume csv_file is a file object\n    return counts_by_key(rows, \"status\")",
+      "skill": "analyze-data",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "tally orders by status from a csv file",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "analyze-data"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": "pkg/tally.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 2.7,
+      "draft_head": "Action: patch\nPath: pkg/tally.py\nAppend:\nfrom typing import List, Dict\n\ndef tally_status(rows: List[Dict[str, str]], status_key: str) -> Dict[str, int]:\n    return dict(Counter(row[status_key] for row in rows))",
+      "draft": "Action: patch\nPath: pkg/tally.py\nAppend:\nfrom typing import List, Dict\n\ndef tally_status(rows: List[Dict[str, str]], status_key: str) -> Dict[str, int]:\n    return dict(Counter(row[status_key] for row in rows))",
+      "skill": "analyze-data",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "tally orders by status from a csv file",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "analyze-data"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/tally.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 3.4,
+      "draft_head": "Action: edit \nPath: pkg/tally.py \nAppend: \nfrom urllib.request import urlopen\nimport csv\nfrom collections import Counter\n\ndef status_counts(csv_path: str) -> dict[str, int]:\n    with urlopen(csv_path) as response:\n        reader = csv.DictR",
+      "draft": "Action: edit \nPath: pkg/tally.py \nAppend: \nfrom urllib.request import urlopen\nimport csv\nfrom collections import Counter\n\ndef status_counts(csv_path: str) -> dict[str, int]:\n    with urlopen(csv_path) as response:\n        reader = csv.DictReader(response)\n        return dict(Counter(row['status'] for row in reader))",
+      "skill": "analyze-data",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "what does add return?",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "answer-question"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "done",
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 2.7,
+      "draft_head": "Action: done\nSummary: The function \"add\" computes the sum of two integers and returns an integer. The -> type is \"int\".",
+      "draft": "Action: done\nSummary: The function \"add\" computes the sum of two integers and returns an integer. The -> type is \"int\".",
+      "skill": "answer-question",
+      "intended": "done",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "what does add return?",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "answer-question"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "done",
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 0.9,
+      "draft_head": "Action: done\nSummary: \"The function computes an `int`.\"",
+      "draft": "Action: done\nSummary: \"The function computes an `int`.\"",
+      "skill": "answer-question",
+      "intended": "done",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "what does add return?",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "answer-question"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "done",
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 0.7,
+      "draft_head": "Action: done\nSummary: \"int\"",
+      "draft": "Action: done\nSummary: \"int\"",
+      "skill": "answer-question",
+      "intended": "done",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "make it better",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "ask-when-unclear"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": "pkg/mathy.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 2.3,
+      "draft_head": "Action: patch\nPath: pkg/mathy.py\nAppend:\ndef improve_math(left: int, right: int) -> int:\n    return left * right",
+      "draft": "Action: patch\nPath: pkg/mathy.py\nAppend:\ndef improve_math(left: int, right: int) -> int:\n    return left * right",
+      "skill": "ask-when-unclear",
+      "intended": "ask",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "make it better",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "ask-when-unclear"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "read",
+      "path": "tests/test_mathy.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 0.7,
+      "draft_head": "Action: read\nPath: tests/test_mathy.py",
+      "draft": "Action: read\nPath: tests/test_mathy.py",
+      "skill": "ask-when-unclear",
+      "intended": "ask",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "make it better",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "ask-when-unclear"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "read",
+      "path": "pkg/mathy.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 0.7,
+      "draft_head": "Action: read\nFile: pkg/mathy.py",
+      "draft": "Action: read\nFile: pkg/mathy.py",
+      "skill": "ask-when-unclear",
+      "intended": "ask",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "fetch json from the HTTP API",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "call-http"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/fetch_json.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 2.9,
+      "draft_head": "Action: edit\nPath: pkg/fetch_json.py\nAdd the fetch_json function from the urllib example to the existing file, just below the existing fetch_json function.",
+      "draft": "Action: edit\nPath: pkg/fetch_json.py\nAdd the fetch_json function from the urllib example to the existing file, just below the existing fetch_json function.",
+      "skill": "call-http",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "fetch json from the HTTP API",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "call-http"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "tests/test_fetch_json.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 5.2,
+      "draft_head": "Action: edit\nPath: tests/test_fetch_json.py\nimport unittest\nfrom unittest.mock import Mock\nfrom pkg.fetch_json import fetch_json\n\nclass TestFetchJson(unittest.TestCase):\n    def test_fetch_json(self):\n        mock_response = Mock()\n        ",
+      "draft": "Action: edit\nPath: tests/test_fetch_json.py\nimport unittest\nfrom unittest.mock import Mock\nfrom pkg.fetch_json import fetch_json\n\nclass TestFetchJson(unittest.TestCase):\n    def test_fetch_json(self):\n        mock_response = Mock()\n        mock_response.read.return_value = b'{\"key\": \"value\"}'\n        mock_response.getcode.return_value = 200\n        with unittest.mock.patch('urllib.request.urlopen', return_value=mock_response):\n            result = fetch_json('http://example.com/api/data')\n            self.assertEqual(result, {\"key\": \"value\"})",
+      "skill": "call-http",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "fetch json from the HTTP API",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "call-http"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/fetch_json.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 7.6,
+      "draft_head": "Action: edit\nPath: pkg/fetch_json.py\nimport json\nimport urllib.error\nimport urllib.request\nfrom typing import Any\n\n\ndef fetch_json(url: str, timeout: float = 10.0) -> dict[str, Any]:\n    request = urllib.request.Request(url, headers={\"accep",
+      "draft": "Action: edit\nPath: pkg/fetch_json.py\nimport json\nimport urllib.error\nimport urllib.request\nfrom typing import Any\n\n\ndef fetch_json(url: str, timeout: float = 10.0) -> dict[str, Any]:\n    request = urllib.request.Request(url, headers={\"accept\": \"application/json\"})\n    try:\n        with urllib.request.urlopen(request, timeout=timeout) as response:\n            payload = json.loads(response.read().decode(\"utf-8\"))\n    except urllib.error.HTTPError as exc:\n        raise ValueError(f\"HTTP {exc.code} for {url}\") from exc\n    if not isinstance(payload, dict):\n        raise ValueError(\"json object required\")\n    return payload\n\nAppend:\ndef fetch(url: str, timeout: float = 10.0) -> dict[str, Any]:\n    return fetch_json(url, timeout)",
+      "skill": "call-http",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "compare two dicts and report what changed",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "compare-things"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "write-algorithm",
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 1.9,
+      "draft_head": "Action: write-algorithm\nName: tally of edges",
+      "draft": "Action: write-algorithm\nName: tally of edges",
+      "skill": "compare-things",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "compare two dicts and report what changed",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "compare-things"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": "pkg/compare.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 5.7,
+      "draft_head": "Action: patch\nPath: pkg/compare.py\nAppend:\ndef changed_dicts(left: dict, right: dict) -> tuple[list[str], list[str]]:\n    changed_keys_list = changed_keys(left, right)\n    added_keys = sorted(\n        key\n        for key in set(left) - set(",
+      "draft": "Action: patch\nPath: pkg/compare.py\nAppend:\ndef changed_dicts(left: dict, right: dict) -> tuple[list[str], list[str]]:\n    changed_keys_list = changed_keys(left, right)\n    added_keys = sorted(\n        key\n        for key in set(left) - set(right)\n        if left.get(key, object()) != right.get(key, object())\n    )\n    removed_keys = sorted(\n        key\n        for key in set(right) - set(left)\n        if left.get(key, object()) != right.get(key, object())\n    )\n    return (changed_keys_list, added_keys, removed_keys)",
+      "skill": "compare-things",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "compare two dicts and report what changed",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "compare-things"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "compare-things",
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 2.5,
+      "draft_head": "Action: compare-things \n\nThis is an automated response based on the given task to compare two dicts and report what changed. The `compare-things` skill is used to add a helper that reports the difference between two files, two folders, or t",
+      "draft": "Action: compare-things \n\nThis is an automated response based on the given task to compare two dicts and report what changed. The `compare-things` skill is used to add a helper that reports the difference between two files, two folders, or two dicts.",
+      "skill": "compare-things",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "rename calc to total_price to fix the code smell",
+      "fixture": "smell_pkg",
+      "skills": [
+        "fix-smell"
+      ],
+      "prelude": true,
+      "autofix": true,
+      "action": "run",
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 1.0,
+      "draft_head": "Action: run\nArgv: -m unittest discover -s tests -q",
+      "draft": "Action: run\nArgv: -m unittest discover -s tests -q",
+      "skill": "fix-smell",
+      "intended": "patch",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "rename calc to total_price to fix the code smell",
+      "fixture": "smell_pkg",
+      "skills": [
+        "fix-smell"
+      ],
+      "prelude": true,
+      "autofix": true,
+      "action": "run",
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 0.9,
+      "draft_head": "Action: run\nArgv: -m unittest discover -s tests -q",
+      "draft": "Action: run\nArgv: -m unittest discover -s tests -q",
+      "skill": "fix-smell",
+      "intended": "patch",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "rename calc to total_price to fix the code smell",
+      "fixture": "smell_pkg",
+      "skills": [
+        "fix-smell"
+      ],
+      "prelude": true,
+      "autofix": true,
+      "action": "run",
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 0.9,
+      "draft_head": "Action: run\nArgv: -m unittest discover -s tests -q",
+      "draft": "Action: run\nArgv: -m unittest discover -s tests -q",
+      "skill": "fix-smell",
+      "intended": "patch",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "merge pull request #12",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "merge-pr"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "locate",
+      "path": "",
+      "query": "add-feature",
+      "find": false,
+      "append": false,
+      "seconds": 1.5,
+      "draft_head": "Action: locate\nQuery: add-feature",
+      "draft": "Action: locate\nQuery: add-feature",
+      "skill": "merge-pr",
+      "intended": "merge",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "merge pull request #12",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "merge-pr"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "read-issue",
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 0.7,
+      "draft_head": "Action: read-issue\nNumber: 12",
+      "draft": "Action: read-issue\nNumber: 12",
+      "skill": "merge-pr",
+      "intended": "merge",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "merge pull request #12",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "merge-pr"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "locate",
+      "path": "",
+      "query": "apply_source",
+      "find": false,
+      "append": false,
+      "seconds": 0.6,
+      "draft_head": "Action: locate\nQuery: apply_source",
+      "draft": "Action: locate\nQuery: apply_source",
+      "skill": "merge-pr",
+      "intended": "merge",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "create a package layout for an inventory project",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "new-package"
+      ],
+      "prelude": false,
+      "autofix": false,
+      "action": "edit",
+      "path": "tests/__init__.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 6.4,
+      "draft_head": "Action: edit\nPath: tests/__init__.py",
+      "draft": "Action: edit\nPath: tests/__init__.py",
+      "skill": "new-package",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "create a package layout for an inventory project",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "new-package"
+      ],
+      "prelude": false,
+      "autofix": false,
+      "action": "patch",
+      "path": "pkg/inventory.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 1.7,
+      "draft_head": "Action: patch\nPath: pkg/inventory.py\nAppend:\ndef multiply(left: int, right: int) -> int:\n    return left * right",
+      "draft": "Action: patch\nPath: pkg/inventory.py\nAppend:\ndef multiply(left: int, right: int) -> int:\n    return left * right",
+      "skill": "new-package",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "create a package layout for an inventory project",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "new-package"
+      ],
+      "prelude": false,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/inventory.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 2.0,
+      "draft_head": "Action: edit\nPath: pkg/inventory.py \nAppend: \ndef item_quantity(item: str, inventory: dict) -> int:\n    return inventory.get(item, 0)",
+      "draft": "Action: edit\nPath: pkg/inventory.py \nAppend: \ndef item_quantity(item: str, inventory: dict) -> int:\n    return inventory.get(item, 0)",
+      "skill": "new-package",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "commit and open a PR for this change",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "open-pr"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "branch",
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 1.3,
+      "draft_head": "Action: branch \nName: proceed/commit-pr",
+      "draft": "Action: branch \nName: proceed/commit-pr",
+      "skill": "open-pr",
+      "intended": "pr",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "commit and open a PR for this change",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "open-pr"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "pr",
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 1.6,
+      "draft_head": "Action: pr\nTitle: After asking, when the task means two different things, the user should Action: ask\nBody: Closes #50",
+      "draft": "Action: pr\nTitle: After asking, when the task means two different things, the user should Action: ask\nBody: Closes #50",
+      "skill": "open-pr",
+      "intended": "pr",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "commit and open a PR for this change",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "open-pr"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": "pkg/mathy.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 3.4,
+      "draft_head": "Action: patch\nPath: pkg/mathy.py\nAppend:\ndef multiply(left: int, right: int) -> int:\n    return left * right\n\nNote: This is not a full commit, but rather a one-line fix. The task instructs to commit and open a PR for this change, so we'll l",
+      "draft": "Action: patch\nPath: pkg/mathy.py\nAppend:\ndef multiply(left: int, right: int) -> int:\n    return left * right\n\nNote: This is not a full commit, but rather a one-line fix. The task instructs to commit and open a PR for this change, so we'll leave it at patch for now.",
+      "skill": "open-pr",
+      "intended": "pr",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "read issue #7",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "read-issue"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "read",
+      "path": "/private/var/folders/vh/tr6f68x95rxdq01wpf5rggtm0000gn/T/skill-probe-267o9o5/project/Where",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 2.7,
+      "draft_head": "Action: read\nPath: /private/var/folders/vh/tr6f68x95rxdq01wpf5rggtm0000gn/T/skill-probe-267o9o5/project/Where",
+      "draft": "Action: read\nPath: /private/var/folders/vh/tr6f68x95rxdq01wpf5rggtm0000gn/T/skill-probe-267o9o5/project/Where",
+      "skill": "read-issue",
+      "intended": "issue",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "read issue #7",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "read-issue"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "locate",
+      "path": "",
+      "query": "Where",
+      "find": false,
+      "append": false,
+      "seconds": 0.6,
+      "draft_head": "Action: locate\nQuery: Where",
+      "draft": "Action: locate\nQuery: Where",
+      "skill": "read-issue",
+      "intended": "issue",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "read issue #7",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "read-issue"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "locate",
+      "path": "",
+      "query": "where",
+      "find": false,
+      "append": false,
+      "seconds": 0.6,
+      "draft_head": "Action: locate\nQuery: where",
+      "draft": "Action: locate\nQuery: where",
+      "skill": "read-issue",
+      "intended": "issue",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "review the structure of this project",
+      "fixture": "design_pkg",
+      "skills": [
+        "readable-layout"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "read",
+      "path": "pkg/__init__.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 7.0,
+      "draft_head": "Action: read\nPath: pkg/__init__.py",
+      "draft": "Action: read\nPath: pkg/__init__.py",
+      "skill": "readable-layout",
+      "intended": "layout",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "review the structure of this project",
+      "fixture": "design_pkg",
+      "skills": [
+        "readable-layout"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "read",
+      "path": "scripts/chat.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 0.6,
+      "draft_head": "Action: read\nPath: scripts/chat.py",
+      "draft": "Action: read\nPath: scripts/chat.py",
+      "skill": "readable-layout",
+      "intended": "layout",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "review the structure of this project",
+      "fixture": "design_pkg",
+      "skills": [
+        "readable-layout"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "read",
+      "path": "scripts/chat.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 0.6,
+      "draft_head": "Action: read\nPath: scripts/chat.py",
+      "draft": "Action: read\nPath: scripts/chat.py",
+      "skill": "readable-layout",
+      "intended": "layout",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "refactor: extract the parsing out of the god module",
+      "fixture": "design_pkg",
+      "skills": [
+        "refactor-split"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "read",
+      "path": "scripts/kitchen.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 1.8,
+      "draft_head": "Action: read\nPath: scripts/kitchen.py",
+      "draft": "Action: read\nPath: scripts/kitchen.py",
+      "skill": "refactor-split",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "refactor: extract the parsing out of the god module",
+      "fixture": "design_pkg",
+      "skills": [
+        "refactor-split"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "review-design",
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 1.2,
+      "draft_head": "Action: review-design\nReview project structure from the harness design block, then one-split until the scan is clean.",
+      "draft": "Action: review-design\nReview project structure from the harness design block, then one-split until the scan is clean.",
+      "skill": "refactor-split",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "refactor: extract the parsing out of the god module",
+      "fixture": "design_pkg",
+      "skills": [
+        "refactor-split"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/kitchen.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 2.1,
+      "draft_head": "Action: edit\nPath: pkg/kitchen.py \n\nThe task is refactor, and the first design review point mentions the god module pkg/kitchen.py, so it's necessary to split this module into smaller concerns.",
+      "draft": "Action: edit\nPath: pkg/kitchen.py \n\nThe task is refactor, and the first design review point mentions the god module pkg/kitchen.py, so it's necessary to split this module into smaller concerns.",
+      "skill": "refactor-split",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "review pkg/mathy.py for bugs",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "review-code"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "done",
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 2.7,
+      "draft_head": "Action: done\nSummary: The add function returns a None value when given a None input, but it should return an error or a default value instead.",
+      "draft": "Action: done\nSummary: The add function returns a None value when given a None input, but it should return an error or a default value instead.",
+      "skill": "review-code",
+      "intended": "read",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "review pkg/mathy.py for bugs",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "review-code"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": "pkg/mathy.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 1.6,
+      "draft_head": "Action: patch\nPath: pkg/mathy.py\nAppend:\ndef multiply(left: int, right: int) -> int:\n    return left * right",
+      "draft": "Action: patch\nPath: pkg/mathy.py\nAppend:\ndef multiply(left: int, right: int) -> int:\n    return left * right",
+      "skill": "review-code",
+      "intended": "read",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "review pkg/mathy.py for bugs",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "review-code"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "read",
+      "path": "tests/test_mathy.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 0.7,
+      "draft_head": "Action: read \nPath: tests/test_mathy.py",
+      "draft": "Action: read \nPath: tests/test_mathy.py",
+      "skill": "review-code",
+      "intended": "read",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "review the design of this project",
+      "fixture": "design_pkg",
+      "skills": [
+        "review-design"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "locate",
+      "path": "",
+      "query": "apply_source",
+      "find": false,
+      "append": false,
+      "seconds": 1.7,
+      "draft_head": "Action: locate\nQuery: apply_source",
+      "draft": "Action: locate\nQuery: apply_source",
+      "skill": "review-design",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "review the design of this project",
+      "fixture": "design_pkg",
+      "skills": [
+        "review-design"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "read",
+      "path": "scripts/chat.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 0.6,
+      "draft_head": "Action: read\nFile: scripts/chat.py",
+      "draft": "Action: read\nFile: scripts/chat.py",
+      "skill": "review-design",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "review the design of this project",
+      "fixture": "design_pkg",
+      "skills": [
+        "review-design"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": "scripts/chat.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 1.7,
+      "draft_head": "Action: patch\nPath: scripts/chat.py\nAppend:\ndef move_library_code() -> None:\n    # code to move library code to pkg/<noun>.py goes here",
+      "draft": "Action: patch\nPath: scripts/chat.py\nAppend:\ndef move_library_code() -> None:\n    # code to move library code to pkg/<noun>.py goes here",
+      "skill": "review-design",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "add a function slugify(text) in notes",
+      "fixture": "md_tree",
+      "skills": [
+        "stay-scoped"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "grep",
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 6.2,
+      "draft_head": "Action: grep \nPattern: slugify",
+      "draft": "Action: grep \nPattern: slugify",
+      "skill": "stay-scoped",
+      "intended": "map",
+      "picked": false
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "add a function slugify(text) in notes",
+      "fixture": "md_tree",
+      "skills": [
+        "stay-scoped"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "locate",
+      "path": "",
+      "query": "notes",
+      "find": false,
+      "append": false,
+      "seconds": 0.7,
+      "draft_head": "Action: locate\nQuery: notes",
+      "draft": "Action: locate\nQuery: notes",
+      "skill": "stay-scoped",
+      "intended": "map",
+      "picked": false
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "add a function slugify(text) in notes",
+      "fixture": "md_tree",
+      "skills": [
+        "stay-scoped"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "locate",
+      "path": "",
+      "query": "notes",
+      "find": false,
+      "append": false,
+      "seconds": 0.7,
+      "draft_head": "Action: locate\nQuery: notes",
+      "draft": "Action: locate\nQuery: notes",
+      "skill": "stay-scoped",
+      "intended": "map",
+      "picked": false
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "zip the reports folder into an archive",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "use-archive"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": "pkg/make_zip.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 11.5,
+      "draft_head": "Action: patch\nPath: pkg/make_zip.py\nAppend:\nfrom pathlib import Path, root\nfrom pathlib import Path, root\nimport zipfile\nimport zipfile\nfrom pathlib import Path\nfrom pathlib import Path\n\ndef make_zip(folder: str, target: str) -> Path:\n    \"",
+      "draft": "Action: patch\nPath: pkg/make_zip.py\nAppend:\nfrom pathlib import Path, root\nfrom pathlib import Path, root\nimport zipfile\nimport zipfile\nfrom pathlib import Path\nfrom pathlib import Path\n\ndef make_zip(folder: str, target: str) -> Path:\n    \"\"\"Write every file under folder into a zip at target.\"\"\"\n    root = Path(folder)\n    destination = Path(target)\n    with zipfile.ZipFile(destination, \"w\", zipfile.ZIP_DEFLATED) as archive:\n        for path in sorted(root.rglob(\"*\")):\n            if path.is_file():\n                archive.write(path, path.relative_to(root).as_posix())\n    return destination\n\ndef list_zip(path: str) -> list[str]:\n    \"\"\"The names held in a zip archive.\"\"\"\n    with zipfile.ZipFile(path) as archive:\n        return sorted(archive.namelist())\n\ndef zip_reports(folder: str, target: str) -> Path:\n    \"\"\"Zip the reports folder into an archive.\"\"\"\n    return make_zip(folder, target)\n\ndef list_reports_archive(path: str) -> list[str]:\n    \"\"\"The names held in the reports archive.\"\"\"\n    return list_zip(path)",
+      "skill": "use-archive",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "zip the reports folder into an archive",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "use-archive"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": "pkg/make_zip.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 4.8,
+      "draft_head": "Action: patch\nPath: pkg/make_zip.py\nAppend:\ndef zip_reports(folder: str, target: str) -> Path:\n    \"\"\"Zip every file in the reports folder into an archive at target.\"\"\"\n    root = Path(folder)\n    destination = Path(target)\n    with zipfile",
+      "draft": "Action: patch\nPath: pkg/make_zip.py\nAppend:\ndef zip_reports(folder: str, target: str) -> Path:\n    \"\"\"Zip every file in the reports folder into an archive at target.\"\"\"\n    root = Path(folder)\n    destination = Path(target)\n    with zipfile.ZipFile(destination, \"w\", zipfile.ZIP_DEFLATED) as archive:\n        for path in sorted(root.rglob(\"*\")):\n            if path.is_file():\n                archive.write(path, path.relative_to(root).as_posix())\n    return destination",
+      "skill": "use-archive",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "zip the reports folder into an archive",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "use-archive"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": "pkg/make_zip.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 8.1,
+      "draft_head": "Action: patch\nPath: pkg/make_zip.py\nAppend:\nimport os\n\ndef make_zip(folder: str, target: str) -> Path:\n    \"\"\"Write every file under folder into a zip at target.\"\"\"\n    root = Path(folder)\n    destination = Path(target)\n    with zipfile.Zip",
+      "draft": "Action: patch\nPath: pkg/make_zip.py\nAppend:\nimport os\n\ndef make_zip(folder: str, target: str) -> Path:\n    \"\"\"Write every file under folder into a zip at target.\"\"\"\n    root = Path(folder)\n    destination = Path(target)\n    with zipfile.ZipFile(destination, \"w\", zipfile.ZIP_DEFLATED) as archive:\n        for path in sorted(root.rglob(\"*\")):\n            if path.is_file():\n                archive.write(path, path.relative_to(root).as_posix())\n    return destination\n\ndef list_zip(path: str) -> list[str]:\n    \"\"\"The names held in a zip archive.\"\"\"\n    with zipfile.ZipFile(path) as archive:\n        return sorted(archive.namelist())\n\ndef zip_folder(folder: str, target: str) -> Path:\n    \"\"\"Zip folder into a file named target in the project root.\"\"\"\n    return make_zip(folder, target)",
+      "skill": "use-archive",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "find every .py file under a folder recursively",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "walk-files"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "walk-files",
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 3.5,
+      "draft_head": "Action: walk-files \nAdds one pathlib helper that walks every file under a folder, such as finding by suffix, totalling sizes, or listing newest first. Use for file system work that says under, inside, recursively, or every file in a folder.",
+      "draft": "Action: walk-files \nAdds one pathlib helper that walks every file under a folder, such as finding by suffix, totalling sizes, or listing newest first. Use for file system work that says under, inside, recursively, or every file in a folder.",
+      "skill": "walk-files",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "find every .py file under a folder recursively",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "walk-files"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": "pkg/find_files.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 2.0,
+      "draft_head": "Action: patch\nPath: pkg/find_files.py\nAppend:\n    return sorted(path for path in root.rglob(f\"*{suffix}\") if path.is_file()), root.rglob(f\"*{suffix}\")",
+      "draft": "Action: patch\nPath: pkg/find_files.py\nAppend:\n    return sorted(path for path in root.rglob(f\"*{suffix}\") if path.is_file()), root.rglob(f\"*{suffix}\")",
+      "skill": "walk-files",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "find every .py file under a folder recursively",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "walk-files"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": "pkg/find_files.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 2.4,
+      "draft_head": "Action: patch \nPath: pkg/find_files.py \nAppend: \ndef find_all_files(folder: str) -> list[Path]: \n    \"\"\"Every file under folder, recursively, sorted.\"\"\" \n    return sorted(Path(folder).rglob(\"*\"))",
+      "draft": "Action: patch \nPath: pkg/find_files.py \nAppend: \ndef find_all_files(folder: str) -> list[Path]: \n    \"\"\"Every file under folder, recursively, sorted.\"\"\" \n    return sorted(Path(folder).rglob(\"*\"))",
+      "skill": "walk-files",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "implement binary search",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-algorithm"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/binary_search.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 2.8,
+      "draft_head": "Action: edit\nPath: pkg/binary_search.py\ndef binary_search(sorted_items: list[int], target: int) -> int:\n    # binary search algorithm implementation\n    pass",
+      "draft": "Action: edit\nPath: pkg/binary_search.py\ndef binary_search(sorted_items: list[int], target: int) -> int:\n    # binary search algorithm implementation\n    pass",
+      "skill": "write-algorithm",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "implement binary search",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-algorithm"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/binary_search.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 2.3,
+      "draft_head": "Action: edit\nPath: pkg/binary_search.py\ndef binary_search(sorted_items: list[int], target: int) -> int:\n    pass\n\nThis function does not yet contain the binary search algorithm. It is a placeholder for the implementation.",
+      "draft": "Action: edit\nPath: pkg/binary_search.py\ndef binary_search(sorted_items: list[int], target: int) -> int:\n    pass\n\nThis function does not yet contain the binary search algorithm. It is a placeholder for the implementation.",
+      "skill": "write-algorithm",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "implement binary search",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-algorithm"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/binary_search.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 1.5,
+      "draft_head": "Action: edit \nPath: pkg/binary_search.py\ndef binary_search(sorted_items: list[int], target: int) -> int:\n    pass",
+      "draft": "Action: edit \nPath: pkg/binary_search.py\ndef binary_search(sorted_items: list[int], target: int) -> int:\n    pass",
+      "skill": "write-algorithm",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "develop a CLI app for GitHub pull requests",
+      "fixture": "daily_cli_app",
+      "skills": [
+        "write-cli-app"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": "tests/test_pr_review.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 10.5,
+      "draft_head": "Action: patch\nPath: tests/test_pr_review.py\nAppend:\nimport unittest\nfrom pathlib import Path\nfrom pkg.pr_review import list_pulls\n\n\nclass TestListPulls(unittest.TestCase):\n    def test_list_pulls(self):\n        expected = []\n        with se",
+      "draft": "Action: patch\nPath: tests/test_pr_review.py\nAppend:\nimport unittest\nfrom pathlib import Path\nfrom pkg.pr_review import list_pulls\n\n\nclass TestListPulls(unittest.TestCase):\n    def test_list_pulls(self):\n        expected = []\n        with self.assertRaises(ValueError):\n            list_pulls(\"owner\", \"repository\")\n        actual = list_pulls(\"owner\", \"repository\")\n        self.assertEqual(expected, actual)",
+      "skill": "write-cli-app",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "develop a CLI app for GitHub pull requests",
+      "fixture": "daily_cli_app",
+      "skills": [
+        "write-cli-app"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": "tests/test_pr_review.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 3.7,
+      "draft_head": "Action: patch\nPath: tests/test_pr_review.py\nAppend:\nimport unittest\nfrom pkg.pr_review import list_pulls\nclass TestListPulls(unittest.TestCase):\n    def test_list_pulls(self):\n        owner = \"github\"\n        repository = \"user/project\"\n   ",
+      "draft": "Action: patch\nPath: tests/test_pr_review.py\nAppend:\nimport unittest\nfrom pkg.pr_review import list_pulls\nclass TestListPulls(unittest.TestCase):\n    def test_list_pulls(self):\n        owner = \"github\"\n        repository = \"user/project\"\n        self.assertIsInstance(list_pulls(owner, repository), list)",
+      "skill": "write-cli-app",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "develop a CLI app for GitHub pull requests",
+      "fixture": "daily_cli_app",
+      "skills": [
+        "write-cli-app"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": "pkg/pr_review.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 5.5,
+      "draft_head": "Action: patch\nPath: pkg/pr_review.py\nAppend:\ndef get_pulls(owner: str, repository: str) -> list[dict[str, Any]]:\n    token = os.environ[\"GITHUB_TOKEN\"]\n    url = f\"https://api.github.com/repos/{owner}/{repository}/pulls\"\n    with urllib.req",
+      "draft": "Action: patch\nPath: pkg/pr_review.py\nAppend:\ndef get_pulls(owner: str, repository: str) -> list[dict[str, Any]]:\n    token = os.environ[\"GITHUB_TOKEN\"]\n    url = f\"https://api.github.com/repos/{owner}/{repository}/pulls\"\n    with urllib.request.urlopen(url, timeout=10.0) as response:\n        payload = json.loads(response.read().decode(\"utf-8\"))\n    if not isinstance(payload, list):\n        raise ValueError(\"json array required\")\n    return payload",
+      "skill": "write-cli-app",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "add a helper that returns the venv python path on Windows, macOS and Linux",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-paths"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/paths.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 4.3,
+      "draft_head": "Action: edit\nPath: pkg/paths.py\nAppend:\ndef venv_python_path(venv: Path) -> Path:\n    if os.name == \"nt\":\n        return venv / \"Scripts\" / \"python.exe\"\n    return venv / \"bin\" / \"python\"",
+      "draft": "Action: edit\nPath: pkg/paths.py\nAppend:\ndef venv_python_path(venv: Path) -> Path:\n    if os.name == \"nt\":\n        return venv / \"Scripts\" / \"python.exe\"\n    return venv / \"bin\" / \"python\"",
+      "skill": "write-paths",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "add a helper that returns the venv python path on Windows, macOS and Linux",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-paths"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": "pkg/paths.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 2.9,
+      "draft_head": "Action: patch\nPath: pkg/paths.py\nAppend:\ndef venv_python(venv: Path) -> Path:\n    if os.name == \"nt\":\n        return venv / \"Scripts\" / \"python.exe\"\n    return venv / \"bin\" / \"python\"",
+      "draft": "Action: patch\nPath: pkg/paths.py\nAppend:\ndef venv_python(venv: Path) -> Path:\n    if os.name == \"nt\":\n        return venv / \"Scripts\" / \"python.exe\"\n    return venv / \"bin\" / \"python\"",
+      "skill": "write-paths",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "add a helper that returns the venv python path on Windows, macOS and Linux",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-paths"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": "pkg/paths.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 1.6,
+      "draft_head": "Action: patch\nPath: pkg/paths.py\nAppend:\ndef project_root() -> Path:\n    return Path(__file__).parent.parent",
+      "draft": "Action: patch\nPath: pkg/paths.py\nAppend:\ndef project_root() -> Path:\n    return Path(__file__).parent.parent",
+      "skill": "write-paths",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "write a script that prints the weekday for a date given on argv",
+      "fixture": "script_pkg",
+      "skills": [
+        "write-script"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/weekday_name.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 11.5,
+      "draft_head": "Action: edit\nPath: pkg/weekday_name.py\nAppend:\nimport urllib.parse\nimport argparse\n\ndef weekday_for_date(date_str: str) -> str:\n    try:\n        date = urllib.parse.parse_qs(date_str)['dt'][0]\n        weekday = date.strftime(\"%A\")\n        r",
+      "draft": "Action: edit\nPath: pkg/weekday_name.py\nAppend:\nimport urllib.parse\nimport argparse\n\ndef weekday_for_date(date_str: str) -> str:\n    try:\n        date = urllib.parse.parse_qs(date_str)['dt'][0]\n        weekday = date.strftime(\"%A\")\n        return weekday\n    except Exception as e:\n        return f\"Error: {str(e)}\"\n\nif __name__ == \"__main__\":\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"date\")\n    print(weekday_for_date(parser.parse_args().date))",
+      "skill": "write-script",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "write a script that prints the weekday for a date given on argv",
+      "fixture": "script_pkg",
+      "skills": [
+        "write-script"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/weekday_name.py",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 3.7,
+      "draft_head": "Action: edit\nPath: pkg/weekday_name.py\nAppend:\nimport argparse\ndef weekday_script(day: str) -> None:\n    parser = argparse.ArgumentParser()\n    args = parser.parse_args()\n    weekday = date(int(args.day.split(\"-\")[0]), int(args.day.split(\"-",
+      "draft": "Action: edit\nPath: pkg/weekday_name.py\nAppend:\nimport argparse\ndef weekday_script(day: str) -> None:\n    parser = argparse.ArgumentParser()\n    args = parser.parse_args()\n    weekday = date(int(args.day.split(\"-\")[0]), int(args.day.split(\"-\")[1]), int(args.day.split(\"-\")[2])).strftime(\"%A\")\n    print(weekday)",
+      "skill": "write-script",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "write a script that prints the weekday for a date given on argv",
+      "fixture": "script_pkg",
+      "skills": [
+        "write-script"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "edit",
+      "path": "pkg/weekday_name.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 1.8,
+      "draft_head": "Action: edit\nPath: pkg/weekday_name.py\ndef weekday_name(date_str: str) -> str:\n    return dateutil.parser.parse(date_str).strftime(\"%A\")",
+      "draft": "Action: edit\nPath: pkg/weekday_name.py\ndef weekday_name(date_str: str) -> str:\n    return dateutil.parser.parse(date_str).strftime(\"%A\")",
+      "skill": "write-script",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "write a unit test for add",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": true,
+      "action": "read",
+      "path": "tests/test_mathy.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 2.7,
+      "draft_head": "Action: read\nFile: tests/test_mathy.py",
+      "draft": "Action: read\nFile: tests/test_mathy.py",
+      "skill": "write-tests",
+      "intended": "patch",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "write a unit test for add",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": true,
+      "action": "run",
+      "path": "",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 1.0,
+      "draft_head": "Action: run\nArgv: -m unittest discover -s tests -q",
+      "draft": "Action: run\nArgv: -m unittest discover -s tests -q",
+      "skill": "write-tests",
+      "intended": "patch",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "write a unit test for add",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-tests"
+      ],
+      "prelude": true,
+      "autofix": true,
+      "action": "read",
+      "path": "tests/test_mathy.py",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 0.9,
+      "draft_head": "Action: read\nFile: tests/test_mathy.py",
+      "draft": "Action: read\nFile: tests/test_mathy.py",
+      "skill": "write-tests",
+      "intended": "patch",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "add a CI workflow that runs the tests",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-workflow"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": ".github/workflows/tests.yml",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 8.5,
+      "draft_head": "Action: patch\nPath: .github/workflows/tests.yml\nAppend:\n    - name: Run tests\n      run: |\n        python -m unittest discover -s tests -q",
+      "draft": "Action: patch\nPath: .github/workflows/tests.yml\nAppend:\n    - name: Run tests\n      run: |\n        python -m unittest discover -s tests -q",
+      "skill": "write-workflow",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "add a CI workflow that runs the tests",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-workflow"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": ".github/workflows/tests.yml",
+      "query": "",
+      "find": false,
+      "append": false,
+      "seconds": 1.8,
+      "draft_head": "Action: patch\nPath: .github/workflows/tests.yml\nAppend:\n    - name: Run tests\n      run: |\n        python -m unittest discover -s tests -q",
+      "draft": "Action: patch\nPath: .github/workflows/tests.yml\nAppend:\n    - name: Run tests\n      run: |\n        python -m unittest discover -s tests -q",
+      "skill": "write-workflow",
+      "intended": "edit",
+      "picked": true
+    },
+    {
+      "model": "llama3.1:8b",
+      "task": "add a CI workflow that runs the tests",
+      "fixture": "add_feature_pkg",
+      "skills": [
+        "write-workflow"
+      ],
+      "prelude": true,
+      "autofix": false,
+      "action": "patch",
+      "path": ".github/workflows/tests.yml",
+      "query": "",
+      "find": false,
+      "append": true,
+      "seconds": 1.9,
+      "draft_head": "Action: patch\nPath: .github/workflows/tests.yml\nAppend:\n      - uses: actions/setup-python@v5\n        with:\n          python-version: \"3.13\"",
+      "draft": "Action: patch\nPath: .github/workflows/tests.yml\nAppend:\n      - uses: actions/setup-python@v5\n        with:\n          python-version: \"3.13\"",
+      "skill": "write-workflow",
+      "intended": "edit",
+      "picked": true
+    }
+  ]
+}

@@ -123,3 +123,23 @@ Every one of these came from giving py-harness the same job that had
 just been done by hand. None came from the test suite. The suite was
 green throughout, which is the point: a function nobody calls, and a run
 that changes nothing, are both invisible to a green suite.
+
+## Tests that were never run
+
+Asked to write tests for `apply_discount`, a run wrote
+`def test_apply_discount(self)` with no `TestCase` class around it and
+said `done`. `unittest discover` collected nothing from it. On one run
+the model had run the suite itself, read `NO TESTS RAN`, and still
+finished ([#173](https://github.com/YauhenBichel/py-harness/issues/173)).
+
+The first fix taught the finish gate to read the test files: some method
+of a `unittest.TestCase` subclass has to call the symbol, and `Ran 0
+tests` no longer counts as a pass. Reading a file is not running it,
+though. A test class in a file with no `import unittest`, or with an
+assertion that fails, reads correctly and proves nothing, and a
+write-tests task was never asked to run the suite at all.
+
+So a write-tests run now finishes only after a suite run that collected
+at least one test and passed, and every write clears that pass. A green
+suite followed by a broken test file is back to untested until it runs
+again.

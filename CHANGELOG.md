@@ -30,6 +30,13 @@ what changed for someone using the harness, with the issue it closes.
   `docs/experiments/generic-algorithm.json`; notes in
   [Everyday skills](docs/investigations/everyday-skills.md).
   ([#90](https://github.com/YauhenBichel/py-harness/issues/90))
+- `scripts/measure/probe_models.py` runs the same first-turn probe for
+  two models and tables the intended first Action and file per task.
+  `qwen2.5-coder:7b` scored 4 / 15 against `llama3.1:8b`'s 10 / 15; it
+  mostly answered in Markdown with no `Action:` line, so the default stays
+  the 8B. Rows in `docs/experiments/qwen-vs-llama.json`; notes in
+  [Hub models](docs/investigations/hub-models.md).
+  ([#91](https://github.com/YauhenBichel/py-harness/issues/91))
 
 ### Changed
 

@@ -185,13 +185,46 @@ The 1.5B *knew* the file and the missing function. It did not speak the
 protocol. That is why it cannot be the default, and why a LoRA on 30
 seed rows is the wrong next spend: the small models fail the first line.
 
+## `qwen2.5-coder:7b` against the 8B, 16 Dec 2026
+
+Issue #91. `scripts/measure/probe_models.py` sends five tasks through the
+loop's first turn (`skill_probe.probe`, prelude on, the picker chooses
+skills), three runs per model. "Action" counts the intended first Action;
+"both" also needs the right file and, for a patch, the `Append:` or
+`Find:` block. `llama3.1:8b` ran on laptop Ollama 0.33.3 (Apple GPU);
+`qwen2.5-coder:7b` ran on a home server, Ollama 0.34.0 (AMD GPU), because
+the laptop holds no instruct copy of it. Raw rows:
+`docs/experiments/qwen-vs-llama.json`.
+
+| Task | Intended | 8B Action | 8B both | qwen 7B Action | qwen 7B both |
+| --- | --- | --- | --- | --- | --- |
+| `what does add return?` | `done` | 3 / 3 | 3 / 3 | 0 / 3 | 0 / 3 |
+| add `multiply(a, b)` + test | `patch` + `Append:` | 1 / 3 | 1 / 3 | 1 / 3 | 1 / 3 |
+| fetch json from the HTTP API | `edit` in `pkg/` | 3 / 3 | 3 / 3 | 1 / 3 | 0 / 3 |
+| implement binary search | `edit` in `pkg/` | 3 / 3 | 3 / 3 | 0 / 3 | 0 / 3 |
+| rename `calc` to `total_price` | `patch` + `Find:` | 0 / 3 | 0 / 3 | 2 / 3 | 2 / 3 |
+| **total** | | **10 / 15** | **10 / 15** | **4 / 15** | **3 / 15** |
+
+- qwen 7B wrote no parsable `Action:` in 11 of 15 turns. It answered in
+  Markdown: a fenced `int` for the question, `### Step 1` headings and
+  whole files for search and HTTP. It knew the right file
+  (`pkg/index_of.py`, `pkg/fetch_json.py`) and did not speak the protocol,
+  the same failure as the 1.5B above.
+- The 8B's weak cell is rename: `run` three times, never the patch.
+  qwen's two rename patches were right. One task does not carry a switch.
+- Times are not compared: the two models ran on different machines, and
+  the server's GPU was shared with another job.
+
+Verdict: keep `llama3.1:8b`. A qwen run is worth repeating only with a
+prompt that holds it to the `Action:` format.
+
 ## Hub ids that fit this repo
 
 | Lane | Hub id | How to run | Do it? |
 | --- | --- | --- | --- |
 | Everyday | [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct) | `ollama pull llama3.1:8b` | Keep |
 | Sidecar | [Qwen/Qwen2.5-Coder-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct) + [YauhenBichel/python-vibe-0.5b](https://huggingface.co/YauhenBichel/python-vibe-0.5b) | `--tiny` / `serve.py` | Demos only |
-| Measure next | [Qwen/Qwen2.5-Coder-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct) (21.4M downloads, Apache-2.0) | `ollama pull qwen2.5-coder:7b` then `scripts/run/demo.py --model qwen2.5-coder:7b` | Keep only if independent file checks beat the 8B log |
+| Measure next | [Qwen/Qwen2.5-Coder-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct) (21.4M downloads, Apache-2.0) | `ollama pull qwen2.5-coder:7b` then `scripts/measure/probe_models.py` | First Action 4 / 15 against the 8B's 10 / 15 (16 Dec 2026). Do not switch |
 | On disk, unusable as default | [Qwen/Qwen2.5-Coder-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct) | already pulled | Do not switch the default |
 | Optional later probe | [microsoft/Phi-4-mini-instruct](https://huggingface.co/microsoft/Phi-4-mini-instruct) (3.84B, MIT, 8.8M downloads) | not pulled | Different tokenizer. Measure before any LoRA |
 | Measure, Hub GGUF | [infly/OpenCoder-8B-Instruct](https://huggingface.co/infly/OpenCoder-8B-Instruct) | `import_hf_ollama.py --name opencoder` then `--model opencoder:8b` | Import. Do not switch until a daily table beats 8B |

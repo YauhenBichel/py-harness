@@ -34,16 +34,19 @@ from harness.paths import is_secret_name, rel_posix, suffix_globs
 from harness.act.patch_fix import align_indent, find_match, miss_message
 from harness.skillkit.refuse_change import (
     refuse_add_opens_file,
-    refuse_layout,
-    refuse_ops_draft,
-    refuse_platform_draft,
-    refuse_rename_incomplete,
-    refuse_shell_fetch,
-    refuse_stdlib_shadow,
     refuse_stub_body,
     refuse_test_in_impl,
-    refuse_undefined_draft,
     refuse_weak_test,
+)
+from harness.skillkit.refuse_layout import refuse_layout, refuse_stdlib_shadow
+from harness.skillkit.refuse_names import (
+    refuse_rename_incomplete,
+    refuse_undefined_draft,
+)
+from harness.skillkit.refuse_platform import (
+    refuse_ops_draft,
+    refuse_platform_draft,
+    refuse_shell_fetch,
 )
 
 from harness.task import looks_like_bugfix, looks_like_fix_smell, rename_pair

@@ -9,20 +9,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 from harness.task import looks_like_fix_smell, looks_like_new_package, rename_target, smell_symbol
 from harness.skillkit.refuse_change import (
-    refuse_layout,
-    refuse_opaque_names,
-    refuse_shell_fetch,
-    refuse_smell_wrong_file,
-    refuse_stdlib_shadow,
     refuse_stub_body,
     refuse_weak_test,
     wrap_bare_unittest,
 )
-from harness.skillkit.refuse_finish import (
-    refuse_done_oracle,
-    refuse_package_done,
-)
-
+from harness.skillkit.refuse_layout import refuse_layout, refuse_stdlib_shadow
+from harness.skillkit.refuse_names import refuse_opaque_names, refuse_smell_wrong_file
+from harness.skillkit.refuse_platform import refuse_shell_fetch
+from harness.skillkit.refuse_finish import refuse_done_oracle, refuse_write_done
 
 
 class StyleHarnessTest(unittest.TestCase):
@@ -109,8 +103,8 @@ class StyleHarnessTest(unittest.TestCase):
         self.assertIn("TestCase", wrapped)
         self.assertIn("from pkg.total_price import total_price", wrapped)
         self.assertIn("def test_total_price", wrapped)
-        self.assertIn("run", refuse_package_done("create a package for total_price", False))
-        self.assertEqual(refuse_package_done("create a package for total_price", True), "")
+        self.assertIn("run", refuse_write_done("create a package for total_price", False))
+        self.assertEqual(refuse_write_done("create a package for total_price", True), "")
 
     def test_weak_tests_are_refused(self) -> None:
         # A two-part name that names its subject is fine; the arrangement
@@ -394,12 +388,12 @@ class EveryRuleIsInTheTableTest(unittest.TestCase):
     mutation check went green with the call removed.
     """
 
-    # Rules that judge a proposed change. Anything else in refuse_change.py
+    # Rules that judge a proposed change. Anything else in the four
+    # refuse_change, refuse_names, refuse_layout and refuse_platform modules
     # answers a different question and is called from somewhere else.
     NOT_ABOUT_A_DRAFT = {
         "refuse_done_oracle",      # judges the project after a run
         "refuse_write_done",       # judges whether a run may finish
-        "refuse_package_done",     # the same, for a new package
         "refuse_god_target",       # judges the file a change would target
         "refuse_smell_wrong_file",
         "refuse_duplicate_module",
@@ -411,12 +405,13 @@ class EveryRuleIsInTheTableTest(unittest.TestCase):
 
         from harness.act.gate import CHANGE_RULES
 
-        source = (ROOT / "src" / "harness" / "skillkit" / "refuse_change.py").read_text(
-            encoding="utf-8"
-        )
+        kit = ROOT / "src" / "harness" / "skillkit"
         written = {
             node.name
-            for node in ast.walk(ast.parse(source))
+            for stem in ("change", "names", "layout", "platform")
+            for node in ast.walk(
+                ast.parse((kit / f"refuse_{stem}.py").read_text(encoding="utf-8"))
+            )
             if isinstance(node, ast.FunctionDef) and node.name.startswith("refuse_")
         }
         listed = (ROOT / "src" / "harness" / "act" / "gate.py").read_text(
@@ -634,34 +629,34 @@ class ANameTheTaskAskedForTest(unittest.TestCase):
     """
 
     def test_a_parameter_the_task_names_is_allowed(self) -> None:
-        from harness.skillkit.refuse_change import refuse_opaque_names
+        from harness.skillkit.refuse_names import refuse_opaque_names
 
         draft = "def double(n: int) -> int:\n    return n * 2\n"
         task = "add a function double(n) that returns n times two"
         self.assertEqual(refuse_opaque_names(draft, task), "")
 
     def test_the_same_parameter_is_refused_when_the_task_is_silent(self) -> None:
-        from harness.skillkit.refuse_change import refuse_opaque_names
+        from harness.skillkit.refuse_names import refuse_opaque_names
 
         draft = "def double(n: int) -> int:\n    return n * 2\n"
         self.assertIn("opaque parameter n", refuse_opaque_names(draft, "make it twice"))
 
     def test_an_opaque_function_name_the_task_asks_for_is_allowed(self) -> None:
         """The person typed it. Arguing is not the harness's job."""
-        from harness.skillkit.refuse_change import refuse_opaque_names
+        from harness.skillkit.refuse_names import refuse_opaque_names
 
         draft = "def calc(price, rate):\n    return price * rate\n"
         self.assertEqual(refuse_opaque_names(draft, "add calc(price, rate)"), "")
 
     def test_the_same_function_name_is_refused_when_the_task_is_silent(self) -> None:
-        from harness.skillkit.refuse_change import refuse_opaque_names
+        from harness.skillkit.refuse_names import refuse_opaque_names
 
         draft = "def calc(price, rate):\n    return price * rate\n"
         self.assertIn("opaque name calc", refuse_opaque_names(draft, "work out the total"))
 
     def test_prose_alone_asks_for_nothing(self) -> None:
         """Only a spelled signature counts, not a word appearing in the task."""
-        from harness.skillkit.refuse_change import names_the_task_asked_for
+        from harness.skillkit.refuse_names import names_the_task_asked_for
 
         self.assertEqual(names_the_task_asked_for("fix app.py for Windows"), frozenset())
         self.assertEqual(
@@ -679,7 +674,7 @@ class ADrawerIsNotAConcernTest(unittest.TestCase):
     """
 
     def test_a_new_drawer_file_is_refused(self) -> None:
-        from harness.skillkit.refuse_change import refuse_opaque_module
+        from harness.skillkit.refuse_names import refuse_opaque_module
 
         for rel in ("pkg/helpers.py", "src/utils.py", "pkg/misc.py", "common.py"):
             with self.subTest(rel=rel):
@@ -688,30 +683,30 @@ class ADrawerIsNotAConcernTest(unittest.TestCase):
                 self.assertIn("pricing.py", refused)
 
     def test_a_named_concern_is_allowed(self) -> None:
-        from harness.skillkit.refuse_change import refuse_opaque_module
+        from harness.skillkit.refuse_names import refuse_opaque_module
 
         self.assertEqual(refuse_opaque_module("pkg/pricing.py", ""), "")
 
     def test_an_existing_file_is_somebody_elses_history(self) -> None:
         """Refusing to touch it would make the rule about their past."""
-        from harness.skillkit.refuse_change import refuse_opaque_module
+        from harness.skillkit.refuse_names import refuse_opaque_module
 
         self.assertEqual(refuse_opaque_module("pkg/util.py", "def total():\n    pass\n"), "")
 
     def test_a_test_named_after_the_thing_it_tests_is_correct(self) -> None:
-        from harness.skillkit.refuse_change import refuse_opaque_module
+        from harness.skillkit.refuse_names import refuse_opaque_module
 
         self.assertEqual(refuse_opaque_module("tests/test_util.py", ""), "")
         self.assertEqual(refuse_opaque_module("tests/util.py", ""), "")
 
     def test_the_case_of_the_name_does_not_save_it(self) -> None:
-        from harness.skillkit.refuse_change import refuse_opaque_module
+        from harness.skillkit.refuse_names import refuse_opaque_module
 
         self.assertIn("opaque module", refuse_opaque_module("pkg/Helpers.py", ""))
 
     def test_a_longer_name_containing_one_is_fine(self) -> None:
         """`util_stats.py` names a concern; `util.py` does not."""
-        from harness.skillkit.refuse_change import refuse_opaque_module
+        from harness.skillkit.refuse_names import refuse_opaque_module
 
         self.assertEqual(refuse_opaque_module("pkg/util_stats.py", ""), "")
 
